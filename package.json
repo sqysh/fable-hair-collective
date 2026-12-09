@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "check": "tsc --noEmit && eslint"
+    "check": "next typegen && tsc --noEmit && eslint"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
@@ -23,6 +23,7 @@
     "react-dom": "19.3.1",
     "react-hook-form": "^7.93.0",
     "react-icons": "^5.7.0",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -31,6 +32,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "^1.0.0",
     "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",

@@ -9,4 +9,20 @@ import { prisma } from "@/lib/prisma";
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   providers: [Google, Resend({ from: process.env.AUTH_EMAIL_FROM })],
+  callbacks: {
+    // Build the session from scratch: the incoming object is the raw database
+    // row (including sessionToken), and whatever we return is sent to the browser
+    session({ session, user }) {
+      return {
+        expires: session.expires,
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          image: user.image,
+          role: user.role,
+        },
+      };
+    },
+  },
 });

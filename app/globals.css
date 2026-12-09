@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Native controls (inputs, scrollbars) follow the OS light/dark setting too */
+  color-scheme: light dark;
+  --background: #f5f5f5;
+  --surface: #ffffff;
+  --foreground: #111111;
+  --muted: #666666;
+  --border: #e3e3e3;
+  --accent: #1f4fd8;
+  --accent-contrast: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --font-sans: var(--font-albert-sans);
+  --font-display: var(--font-marcellus);
+}
+
+@theme {
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0e0e0e;
+    --surface: #161616;
+    --foreground: #f2f2f2;
+    --muted: #9a9a9a;
+    --border: #2a2a2a;
+    --accent: #7aa2ff;
+    --accent-contrast: #0e0e0e;
+  }
+}
+
+/* Public site: dusty rose-taupe instead of the dashboard's cobalt */
+.theme-site {
+  --accent: #7f635b;
+  --accent-contrast: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-site {
+    --accent: #b39c96;
+    --accent-contrast: #0e0e0e;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

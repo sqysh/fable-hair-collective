@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  typedRoutes: true,
+  reactCompiler: true,
   turbopack: {
     rules: {
       "*.css": {
