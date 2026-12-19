@@ -26,6 +26,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/privacy" className="hover:text-foreground">
+                <LinkBody>Privacy</LinkBody>
+              </Link>
+            </li>
           </ul>
         </nav>
       </Container>
