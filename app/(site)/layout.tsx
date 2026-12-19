@@ -11,8 +11,8 @@ const marcellus = Marcellus({
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
-    // `contents` keeps the body's flex column intact while scoping the site theme
-    <div className={`${marcellus.variable} theme-site contents`}>
+    // `contents` keeps the body's flex column intact while scoping the display font
+    <div className={`${marcellus.variable} contents`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: hairSalonJsonLd() }} />
       <SiteHeader />
       {/* Full width so sections can bleed edge to edge; each one sets its own width with <Container> */}

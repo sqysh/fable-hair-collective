@@ -1,8 +1,32 @@
 @import "tailwindcss";
 
+/* Fable palette, taken from the salon itself: moss-olive walls, white trim, black-and-white botanical logo */
 :root {
   /* Native controls (inputs, scrollbars) follow the OS light/dark setting too */
   color-scheme: light dark;
+  --background: #f2f3ee;
+  --surface: #fafaf7;
+  --foreground: #1b1c16;
+  --muted: #63655a;
+  --border: #dcded3;
+  --accent: #565d33;
+  --accent-contrast: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #11130f;
+    --surface: #191b16;
+    --foreground: #ebece4;
+    --muted: #9b9d90;
+    --border: #2b2e26;
+    --accent: #adb47e;
+    --accent-contrast: #11130f;
+  }
+}
+
+/* Admin dashboard keeps its own "quiet luxury" look: neutral grays with a cobalt accent */
+.theme-dashboard {
   --background: #f5f5f5;
   --surface: #ffffff;
   --foreground: #111111;
@@ -10,6 +34,18 @@
   --border: #e3e3e3;
   --accent: #1f4fd8;
   --accent-contrast: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-dashboard {
+    --background: #0e0e0e;
+    --surface: #161616;
+    --foreground: #f2f2f2;
+    --muted: #9a9a9a;
+    --border: #2a2a2a;
+    --accent: #7aa2ff;
+    --accent-contrast: #0e0e0e;
+  }
 }
 
 @theme inline {
@@ -31,31 +67,6 @@
     to {
       transform: translateX(-50%);
     }
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0e0e0e;
-    --surface: #161616;
-    --foreground: #f2f2f2;
-    --muted: #9a9a9a;
-    --border: #2a2a2a;
-    --accent: #7aa2ff;
-    --accent-contrast: #0e0e0e;
-  }
-}
-
-/* Public site: dusty rose-taupe instead of the dashboard's cobalt */
-.theme-site {
-  --accent: #7f635b;
-  --accent-contrast: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .theme-site {
-    --accent: #b39c96;
-    --accent-contrast: #0e0e0e;
   }
 }
 
