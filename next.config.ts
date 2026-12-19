@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
   },
   cacheComponents: true,
+  // Google reviewers' profile photos
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.googleusercontent.com" }],
+  },
   partialPrefetching: true,
   typedRoutes: true,
   reactCompiler: true,

@@ -161,6 +161,42 @@ model ContactInquiry {
   @@index([status, createdAt])
 }
 
+// ─── Google Business Profile ──────────────────────────────────
+
+// The salon's Google connection; a single row with id "default"
+model GoogleConnection {
+  id            String    @id @default("default")
+  email         String // Google account that granted access
+  refreshToken  String // encrypted, see lib/google-business.ts
+  locationId    String // "locations/123…", as the Reviews API names it
+  locationTitle String
+  mapsUrl       String? // the profile on Google Maps
+  newReviewUrl  String? // opens Google's "write a review" form
+  averageRating Float?
+  reviewCount   Int?
+  lastSyncedAt  DateTime?
+  lastSyncError String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// Copied from Google by the daily sync; rows deleted on Google are deleted here too
+model Review {
+  id               String    @id // Google's reviewId
+  name             String // "locations/…/reviews/…", needed to reply
+  reviewerName     String
+  reviewerPhotoUrl String?
+  rating           Int // 1–5
+  comment          String?
+  replyComment     String?
+  replyUpdatedAt   DateTime?
+  postedAt         DateTime // createTime on Google
+  editedAt         DateTime // updateTime on Google
+  syncedAt         DateTime  @updatedAt
+
+  @@index([postedAt])
+}
+
 // ─── System ───────────────────────────────────────────────────
 
 enum LogLevel {
