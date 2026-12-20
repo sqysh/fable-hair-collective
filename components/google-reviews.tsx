@@ -86,14 +86,17 @@ export async function GoogleReviews() {
                   </p>
                 </div>
               </div>
-              {review.replyComment && (
-                <div className="border-accent text-muted border-l-2 pl-4 text-sm">
-                  <p className="text-foreground font-medium">
-                    Reply from {site.shortName}
-                  </p>
-                  <p className="whitespace-pre-line">{review.replyComment}</p>
-                </div>
-              )}
+              {/* Google hides replies still in moderation or rejected, so we do too */}
+              {review.replyComment &&
+                review.replyState !== "PENDING" &&
+                review.replyState !== "REJECTED" && (
+                  <div className="border-accent text-muted border-l-2 pl-4 text-sm">
+                    <p className="text-foreground font-medium">
+                      Reply from {site.shortName}
+                    </p>
+                    <p className="whitespace-pre-line">{review.replyComment}</p>
+                  </div>
+                )}
             </li>
           ))}
         </ul>

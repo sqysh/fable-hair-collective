@@ -189,6 +189,7 @@ model Review {
   rating           Int // 1–5
   comment          String?
   replyComment     String?
+  replyState       String? // Google's moderation state: PENDING, APPROVED, REJECTED
   replyUpdatedAt   DateTime?
   postedAt         DateTime // createTime on Google
   editedAt         DateTime // updateTime on Google
