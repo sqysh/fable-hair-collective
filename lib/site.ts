@@ -6,12 +6,13 @@ export const site = {
   name: "Fable Hair Collective",
   shortName: "Fable",
   description:
-    "Fable Hair Collective is a hair salon offering cuts, color, styling and treatments. Book online or send us a question.",
+    "An inclusive hair salon in downtown Portsmouth, NH. Haircuts, color and curls, with no fuss. Book online with Fable Hair Collective.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (productionUrl ? `https://${productionUrl}` : "http://localhost:3000"),
-  // External booking platform (Vagaro, Square, Fresha…). Until it's set, "Book" goes to the contact page.
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL,
+  // The salon books through GlossGenius; NEXT_PUBLIC_BOOKING_URL can override it
+  bookingUrl:
+    process.env.NEXT_PUBLIC_BOOKING_URL || "https://fablehc.glossgenius.com",
   nav: [
     { href: "/services", label: "Services" },
     { href: "/stylists", label: "Stylists" },
@@ -20,13 +21,26 @@ export const site = {
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ] satisfies { href: Route; label: string }[],
-  // Filled in once the salon confirms them; only set fields are published in structured data
+  // From the salon's Google Business Profile and Instagram; only set fields are published in structured data
   business: {
-    telephone: undefined as string | undefined,
+    telephone: "+1-603-205-9407" as string | undefined,
     email: undefined as string | undefined,
-    address: undefined as
-      | { street: string; city: string; region: string; postalCode: string; country: string }
+    address: {
+      street: "92 Pleasant St",
+      city: "Portsmouth",
+      region: "NH",
+      postalCode: "03801",
+      country: "US",
+    } as
+      | {
+          street: string;
+          city: string;
+          region: string;
+          postalCode: string;
+          country: string;
+        }
       | undefined,
-    instagram: undefined as string | undefined,
+    instagram: "https://www.instagram.com/fablehaircollective/" as
+      string | undefined,
   },
 };

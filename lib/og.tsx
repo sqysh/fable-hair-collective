@@ -12,69 +12,46 @@ const fonts = Promise.all([
 ]);
 
 // Shared design for every page's social share image
-export async function renderOgImage({ title, eyebrow }: { title: string; eyebrow?: string }) {
+export async function renderOgImage({
+  title,
+  eyebrow,
+}: {
+  title: string;
+  eyebrow?: string;
+}) {
   const [regular, medium] = await fonts;
   const domain = new URL(site.url).host;
 
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px 80px",
-          background: "#f5f5f5",
-          color: "#111111",
-          fontFamily: "Albert Sans",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 44, fontWeight: 500, letterSpacing: "-0.01em" }}>
-            {site.shortName}
-          </span>
-          <span style={{ fontSize: 18, letterSpacing: "0.22em", color: "#666666" }}>
-            HAIR COLLECTIVE
-          </span>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          {eyebrow && (
-            <span style={{ fontSize: 22, letterSpacing: "0.18em", color: "#666666" }}>
-              {eyebrow.toUpperCase()}
-            </span>
-          )}
-          <span
-            style={{
-              fontSize: 92,
-              fontWeight: 500,
-              lineHeight: 1.02,
-              letterSpacing: "-0.03em",
-              maxWidth: 1000,
-            }}
-          >
-            {title}
-          </span>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            paddingTop: 28,
-            borderTop: "2px solid #111111",
-            fontSize: 24,
-            color: "#3d3d3d",
-          }}
-        >
-          <span style={{ width: 12, height: 12, borderRadius: 6, background: "#1f4fd8" }} />
-          {domain}
-        </div>
+    <div
+      tw="flex h-full w-full flex-col justify-between bg-[#f2f3ee] px-20 py-[72px] text-[#1b1c16]"
+      style={{ fontFamily: "Albert Sans" }}
+    >
+      <div tw="flex flex-col">
+        <span tw="text-[44px] font-medium tracking-[-0.44px]">
+          {site.shortName}
+        </span>
+        <span tw="mt-1.5 text-[18px] tracking-[3.96px] text-[#63655a]">
+          HAIR COLLECTIVE
+        </span>
       </div>
-    ),
+
+      <div tw="flex flex-col">
+        {eyebrow && (
+          <span tw="mb-5 text-[22px] tracking-[3.96px] text-[#63655a]">
+            {eyebrow.toUpperCase()}
+          </span>
+        )}
+        <span tw="max-w-[1000px] text-[92px] font-medium leading-[94px] tracking-[-2.76px]">
+          {title}
+        </span>
+      </div>
+
+      <div tw="flex items-center border-t-2 border-[#1b1c16] pt-7 text-[24px] text-[#63655a]">
+        <span tw="mr-3.5 h-3 w-3 rounded-full bg-[#565d33]" />
+        {domain}
+      </div>
+    </div>,
     {
       ...ogSize,
       fonts: [
