@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: `How ${site.name} collects, uses and protects your information.`,
 };
 
-const effectiveDate = "December 19, 2026";
+const effectiveDate = "December 22, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -36,7 +36,8 @@ export default function PrivacyPage() {
               <li>
                 <strong className="text-foreground">Usage data.</strong> We use Google Tag Manager and Google&rsquo;s
                 analytics tools to understand how visitors use the site. They may set cookies and collect information
-                such as pages viewed, device and browser type, and approximate location.
+                such as pages viewed, device and browser type, and approximate location. We also use Vercel Web
+                Analytics, which counts page views without cookies and without identifying you.
               </li>
             </ul>
           </Section>

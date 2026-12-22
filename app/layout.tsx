@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Albert_Sans } from "next/font/google";
 import Script from "next/script";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
@@ -50,6 +51,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         {children}
+        {/* Vercel Web Analytics: page views without cookies */}
+        <Analytics />
         <Script id="google-tag-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
