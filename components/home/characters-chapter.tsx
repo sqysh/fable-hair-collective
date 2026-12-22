@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChapterHeading } from "@/components/home/chapter-heading";
 import { LinkBody } from "@/components/link-body";
@@ -24,12 +25,24 @@ export function CharactersChapter() {
           intro="The people behind every chair at Fable."
         />
         <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {site.stylists.map(({ name }) => (
+          {site.stylists.map(({ name, portrait }) => (
             <li key={name} className="flex flex-col gap-4">
-              <PhotoSlot
-                label={`Portrait of ${name}`}
-                className="aspect-3/4 w-full rounded-t-full"
-              />
+              {portrait ? (
+                <div className="relative aspect-3/4 w-full overflow-hidden rounded-t-full">
+                  <Image
+                    src={portrait}
+                    alt={`Portrait of ${name}`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <PhotoSlot
+                  label={`Portrait of ${name}`}
+                  className="aspect-3/4 w-full rounded-t-full"
+                />
+              )}
               <p className="font-editorial text-3xl leading-tight">{name}</p>
             </li>
           ))}

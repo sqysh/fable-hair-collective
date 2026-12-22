@@ -50,11 +50,20 @@ export const site = {
     }[],
   },
   // From the salon's Instagram; to be confirmed with the salon, then moved to the Stylist table.
-  // Portraits are square files in /public/stylists, cropped from their own Instagram photos
+  // Photos are in /public/stylists, cropped from their own Instagram photos for now: `photo` is
+  // square, for the mirrors; `portrait` is 3:4, for the arched frames in the Characters section
   stylists: [
-    { name: "Kristin Beaton", photo: "/stylists/kristin.jpg" },
-    { name: "Jenica Hale", photo: "/stylists/jenica.jpg" },
-  ] as { name: string; photo?: string }[],
+    {
+      name: "Kristin Beaton",
+      photo: "/stylists/kristin.jpg",
+      portrait: "/stylists/kristin-portrait.jpg",
+    },
+    {
+      name: "Jenica Hale",
+      photo: "/stylists/jenica.jpg",
+      portrait: "/stylists/jenica-portrait.jpg",
+    },
+  ] as { name: string; photo?: string; portrait?: string }[],
   home: {
     // A short, silent loop of the salon for the room behind the front door (a file in /public)
     salonVideo: undefined as string | undefined,
