@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
-/* Wide but short screens, like a foldable's inner screen in landscape with Safari's bars
-   showing (951 × 527 on the iPhone Duo): the home page hero lays out side by side to fit */
-@custom-variant short (@media (min-width: 768px) and (max-height: 700px));
+/* Screen shapes the home page hero fits itself to, measured on the iPhone Duo in Safari:
+   - short: wide but short, like landscape phones and the inner screen in landscape (951 × 527,
+     678 × 372): heading on the left, the storefront beside it
+   - shorter: very short landscape, like the outer screen (678 × 372–410): everything smaller
+   - tight: narrow and not tall enough for the full phone hero, like the outer screen in portrait
+     (466 × 584–621) and most iPhones once Safari's bars show */
+@custom-variant short (@media (min-width: 640px) and (max-height: 700px));
+@custom-variant shorter (@media (min-width: 640px) and (max-height: 460px));
+@custom-variant tight (@media (max-width: 639px) and (max-height: 700px));
 
 /* Fable palette, taken from the salon itself: moss-olive walls, white trim, black-and-white botanical logo */
 :root {
@@ -377,7 +383,7 @@ body {
 }
 /* Short wide screens draw the storefront at about half size and right of center, with the
    doorway's middle 252px up from the bottom. The walk-in slides it back to the middle as it zooms */
-@media (min-width: 768px) and (max-height: 700px) {
+@media (min-width: 640px) and (max-height: 700px) {
   .front-door .door-facade {
     --door-zoom: 9.5;
     --door-shift: -15%;
@@ -392,6 +398,43 @@ body {
 @media (min-width: 1440px) and (max-height: 700px) {
   .front-door .door-facade {
     --door-zoom: 18;
+  }
+}
+/* Very short landscape draws it at three-tenths size: the doorway's middle is 177px up */
+@media (min-width: 640px) and (max-height: 460px) {
+  .front-door .door-facade {
+    --door-zoom: 14;
+    transform-origin: 65% calc(100% - 177px);
+  }
+}
+/* Narrow screens that can't fit the full phone hero: the hero fills the visible screen under
+   the header, and the storefront is drawn at --scene-k of full size, in steps as the screen gets
+   shorter (widened first so it still spans the screen, like the phone layout). The doorway's
+   middle sits 88px (the sidewalk) + 230px × k up from the bottom; the walk-in aims there, and
+   zooms deeper the smaller the door is drawn. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .front-door {
+    --scene-k: 0.58;
+    height: max(26rem, calc(100svh - 5rem));
+  }
+  .front-door .door-scene {
+    scale: var(--scene-k);
+    left: calc((1 - 1 / var(--scene-k)) * 50%);
+    right: calc((1 - 1 / var(--scene-k)) * 50%);
+  }
+  .front-door .door-facade {
+    --door-zoom: calc(4.2 / var(--scene-k));
+    transform-origin: 50% calc(100% - 88px - 230px * var(--scene-k));
+  }
+}
+@media (max-width: 639px) and (max-height: 640px) {
+  .front-door {
+    --scene-k: 0.45;
+  }
+}
+@media (max-width: 639px) and (max-height: 580px) {
+  .front-door {
+    --scene-k: 0.38;
   }
 }
 .front-door .door-leaf {

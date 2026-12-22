@@ -70,7 +70,7 @@ export function FrontDoor() {
   return (
     <section
       aria-label="Welcome"
-      className="front-door bg-wall text-on-wall short:h-[calc(100svh-4.5rem)]! short:min-h-105 relative h-175 overflow-hidden sm:h-225"
+      className="front-door bg-wall text-on-wall short:h-[calc(100svh-5rem)]! short:min-h-105 shorter:min-h-72! relative h-175 overflow-hidden sm:h-225"
     >
       {/* Rendered as raw HTML so React never resets it while taking over the page,
           which would undo a click made before the scripts finished loading */}
@@ -101,18 +101,18 @@ export function FrontDoor() {
         <WaitingRoom />
         {/* Stacked and centered; on short wide screens the text and buttons stack on the left,
             centered top to bottom, with the stations standing on the floor to the right */}
-        <div className="short:grid short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[1fr_repeat(5,auto)_minmax(6rem,1fr)] short:justify-items-start short:gap-x-12 short:gap-y-4 short:px-[6vw] short:pb-12! short:text-left pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
-          <p className="text-wall-muted short:row-start-2 text-xs font-semibold tracking-[0.24em] uppercase">
+        <div className="short:grid short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[1fr_repeat(5,auto)_minmax(6rem,1fr)] shorter:grid-rows-[1fr_repeat(5,auto)_minmax(5rem,1fr)]! shorter:gap-y-2! shorter:pb-6! tight:gap-2 tight:pb-6 short:justify-items-start short:gap-x-12 short:gap-y-3 short:px-[6vw] short:pb-12! short:text-left pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
+          <p className="text-wall-muted short:row-start-2 shorter:hidden! text-xs font-semibold tracking-[0.24em] uppercase">
             You&apos;re inside · {site.business.address?.street}
           </p>
           <h2
             ref={insideHeading}
             tabIndex={-1}
-            className="font-editorial short:row-start-3 short:text-6xl! text-5xl leading-[0.9] tracking-tight outline-none sm:text-7xl"
+            className="font-editorial short:row-start-3 short:text-6xl! shorter:text-5xl! text-5xl leading-[0.9] tracking-tight outline-none sm:text-7xl"
           >
             Welcome <span className="italic">in.</span>
           </h2>
-          <p className="text-wall-muted short:row-start-4 short:max-w-xs max-w-md text-lg">
+          <p className="text-wall-muted short:row-start-4 short:max-w-xs tight:hidden shorter:hidden! max-w-md text-lg">
             Pick a chair. Haircuts, color and curls, no fuss.
           </p>
           <ul className="short:col-start-2 short:row-span-full short:mt-0! short:self-end mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
@@ -171,22 +171,27 @@ export function FrontDoor() {
           <NeighborRight />
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center sm:top-6 md:top-[4%] md:left-[6vw] md:items-start md:text-left">
+        <div className="tight:top-5 tight:gap-1.5 short:top-[4%]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center sm:top-6 md:top-[4%] md:left-[6vw] md:items-start md:text-left">
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
           </h1>
-          <p className="font-editorial short:text-6xl! text-6xl leading-[0.95] md:text-7xl">
+          <p className="font-editorial short:text-6xl! shorter:text-5xl! tight:text-5xl text-6xl leading-[0.95] md:text-7xl">
             Come <span className="italic">in.</span>
           </p>
-          <p aria-hidden className="font-hand short:text-2xl mt-1 text-3xl">
-            tap the door <span className="md:hidden">↓</span>
+          <p
+            aria-hidden
+            className="font-hand short:text-2xl tight:text-2xl mt-1 text-3xl"
+          >
+            tap the door <span className="short:hidden md:hidden">↓</span>
             {/* U+FE0E keeps iOS from drawing the arrow as an emoji */}
-            <span className="hidden md:inline">{"\u2198\uFE0E"}</span>
+            <span className="short:inline hidden md:inline">
+              {"\u2198\uFE0E"}
+            </span>
           </p>
           <OpenStatus className="text-on-wall short:inline-flex! text-sm font-medium md:hidden" />
           {/* On short wide screens the status and tagline join the heading on the left,
               leaving the right for the storefront */}
-          <p className="text-wall-muted short:block hidden max-w-64 text-lg">
+          <p className="text-wall-muted short:block shorter:hidden! hidden max-w-64 text-lg">
             Haircuts, color and curls. Walk-ins welcome.
           </p>
         </div>
@@ -204,7 +209,7 @@ export function FrontDoor() {
             heading, so the whole door fits above the browser's bars */}
         <div
           style={{ bottom: SIDEWALK_HEIGHT }}
-          className="short:translate-x-[15%] short:scale-55 pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
+          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
           <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
             <div style={{ marginBottom: -40 }} className="hidden lg:block">

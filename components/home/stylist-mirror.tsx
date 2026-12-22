@@ -25,11 +25,12 @@ export function StylistMirror({
         name: "text-lg",
       }
     : {
-        station: "w-32 sm:w-40",
-        mirror: "size-32 p-1 sm:size-40 sm:p-1.5",
+        station: "w-32 sm:w-40 tight:w-24 shorter:w-24!",
+        mirror:
+          "size-32 p-1 sm:size-40 sm:p-1.5 tight:size-20 shorter:size-20! shorter:p-1!",
         photo: "(min-width: 640px) 160px, 128px",
-        chair: "-mt-5 sm:-mt-7",
-        name: "text-xl sm:text-2xl",
+        chair: "-mt-5 sm:-mt-7 tight:-mt-4 shorter:-mt-4!",
+        name: "text-xl sm:text-2xl tight:text-lg shorter:text-lg!",
       };
 
   return (

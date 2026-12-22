@@ -135,7 +135,8 @@ export function MobileNav({ className = "" }: { className?: string }) {
         <Container className="relative flex flex-1 flex-col justify-between pt-2 pb-12">
           <div className="flex flex-col gap-4">
             <nav aria-label="Main">
-              <ul className="flex flex-col">
+              {/* Two columns on very short screens, like a phone on its side, so the links clear the floor */}
+              <ul className="flex flex-col [@media(max-height:420px)]:grid [@media(max-height:420px)]:w-fit [@media(max-height:420px)]:grid-cols-[auto_auto] [@media(max-height:420px)]:gap-x-8">
                 {site.nav.map(({ href, label }, i) => (
                   <li
                     key={href}

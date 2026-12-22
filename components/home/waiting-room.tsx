@@ -14,13 +14,13 @@ export function WaitingRoom() {
   return (
     <div
       aria-hidden
-      className="short:h-33.25! pointer-events-none absolute inset-x-0 bottom-0 h-68 sm:h-71.25 lg:h-75"
+      className="short:h-33.25! shorter:h-25! tight:h-57.5 pointer-events-none absolute inset-x-0 bottom-0 h-68 sm:h-71.25 lg:h-75"
     >
       <WoodFloor />
 
       {/* The fig shows from tablet width up: in the left corner of the floor, behind the couch
           once there's room for it, or between the text and the stations on short wide screens */}
-      <WaterableFig className="short:bottom-12! short:left-[42.5%]! short:h-72! short:w-24! absolute hidden h-82.5 w-27.5 sm:bottom-10 sm:left-[2%] sm:block lg:bottom-27.5" />
+      <WaterableFig className="short:bottom-12! short:left-[42.5%]! shorter:hidden! short:h-72! short:w-24! absolute hidden h-82.5 w-27.5 sm:bottom-10 sm:left-[2%] sm:block lg:bottom-27.5" />
 
       <div className="absolute inset-0 hidden lg:block">
         {/* Left: rug, couch, coffee table */}
