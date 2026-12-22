@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Albert_Sans } from "next/font/google";
 import Script from "next/script";
+import { MOTION_INIT_SCRIPT } from "@/lib/motion-script";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -38,7 +39,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${albertSans.variable} h-full antialiased`}>
+    // The motion script may mark <html> as paused before React takes over
+    <html
+      lang="en"
+      className={`${albertSans.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <Script id="google-tag-init" strategy="afterInteractive">

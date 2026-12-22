@@ -11,5 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${site.url}/play`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${site.url}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    {
+      url: `${site.url}/accessibility`,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }

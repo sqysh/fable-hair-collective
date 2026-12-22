@@ -3,13 +3,13 @@
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
 import Image, { type ImageProps } from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
+import { useLessMotion } from "@/lib/motion";
 
 type ScrollLinkedOptions = {
   // Value when the element's top enters the bottom of the screen
@@ -27,7 +27,7 @@ export function useScrollLinked<T extends HTMLElement>({
   smooth = true,
 }: ScrollLinkedOptions) {
   const ref = useRef<T>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useLessMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,

@@ -86,6 +86,8 @@ export const SqyshMascot = ({
     const rig = createRig({
       reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
     });
+    // Paused with the footer switch, he holds still until it's switched back
+    const paused = () => document.documentElement.dataset.motion === "paused";
     rig.attach(els, (p) => {
       const m = els.char.getScreenCTM();
       return m ? new DOMPoint(p.x, p.y).matrixTransform(m) : null;
@@ -94,13 +96,18 @@ export const SqyshMascot = ({
 
     let onScreen = false;
     const sync = () =>
-      onScreen && !document.hidden ? rig.start() : rig.stop();
+      onScreen && !document.hidden && !paused() ? rig.start() : rig.stop();
     const io = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
       sync();
     });
     io.observe(svg);
     document.addEventListener("visibilitychange", sync);
+    const pauseWatch = new MutationObserver(sync);
+    pauseWatch.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-motion"],
+    });
 
     const fine = matchMedia("(pointer: fine)");
     const onMove = (e: PointerEvent) => rig.setPointer(e.clientX, e.clientY);
@@ -114,6 +121,7 @@ export const SqyshMascot = ({
 
     return () => {
       io.disconnect();
+      pauseWatch.disconnect();
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);

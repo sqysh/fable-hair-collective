@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { lessMotion } from "@/lib/motion";
 
 export type PearlLetter = { id: string; comment: string; reviewerName: string };
 
@@ -154,9 +155,7 @@ export function ReviewPearls({ letters }: { letters: PearlLetter[] }) {
   // the plant)
   function pick(i: number) {
     setOpen(i);
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduce = lessMotion();
     // Brushed by the tap, the pearl's strand swings most and first; its neighbors pick it up
     // a beat later and a little less, those farther off barely stir, and down each strand the
     // swing travels section by section, so it bends and settles in its own time. The swing turns

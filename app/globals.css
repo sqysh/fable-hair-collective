@@ -23,6 +23,24 @@
 }
 @custom-variant tight (@media (max-width: 639px) and (max-height: 700px));
 
+/* Motion follows both the device's "reduce motion" setting and the footer's "Pause animations"
+   switch, which sets data-motion="paused" on <html> (lib/motion.ts) */
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(html:not([data-motion="paused"]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where(html[data-motion="paused"] *) {
+    @slot;
+  }
+}
+
 /* Fable palette, taken from the salon itself: moss-olive walls, white trim, black-and-white botanical logo */
 :root {
   /* Native controls (inputs, scrollbars) follow the OS light/dark setting too */

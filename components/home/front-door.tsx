@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { BookLink } from "@/components/book-link";
@@ -24,6 +23,7 @@ import { WaitingRoom } from "@/components/home/waiting-room";
 import { OpenStatus } from "@/components/open-status";
 import { fitStreet } from "@/lib/fit-street";
 import { site } from "@/lib/site";
+import { useLessMotion } from "@/lib/motion";
 
 // How long the door swing and the walk through the doorway take, so focus moves once you're inside
 const ENTER_MS = 950;
@@ -33,7 +33,7 @@ const ENTER_MS = 950;
 // Open or closed lives in a hidden checkbox and the motion is CSS (.front-door in globals.css),
 // so the door works the moment the page appears, before any JavaScript loads.
 export function FrontDoor() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useLessMotion();
   const hero = useRef<HTMLElement>(null);
   const toggleHolder = useRef<HTMLSpanElement>(null);
   const insideHeading = useRef<HTMLHeadingElement>(null);
@@ -76,9 +76,14 @@ export function FrontDoor() {
   return (
     <section
       ref={hero}
-      aria-label="Welcome"
+      aria-labelledby="home-title"
       className="front-door bg-wall text-on-wall short:h-[calc(100svh-5rem)]! short:min-h-105 shorter:min-h-72! relative h-175 overflow-hidden sm:h-225"
     >
+      {/* The page's main heading, outside the storefront so it's still there once the door
+          opens and the storefront is hidden */}
+      <h1 id="home-title" className="sr-only">
+        {site.name}
+      </h1>
       {/* Rendered as raw HTML so React never resets it while taking over the page,
           which would undo a click made before the scripts finished loading */}
       <span
@@ -171,9 +176,9 @@ export function FrontDoor() {
           data-fit-avoid
           className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 z-10 flex flex-col items-center gap-2 px-6 text-center sm:top-8 md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left"
         >
-          <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
+          <p className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
-          </h1>
+          </p>
           <p className="font-editorial short:text-6xl! shorter:text-5xl! tight:text-5xl text-6xl leading-[0.95] md:text-7xl">
             Come <span className="italic">in.</span>
           </p>
@@ -269,9 +274,26 @@ export function FrontDoor() {
                 <span className="door-leaf absolute inset-0 bg-[#f7f6f0] shadow-[inset_0_0_0_2px_#d8d7ce]">
                   {/* "92" in silver numerals on the raised top panel */}
                   <span className="absolute inset-x-[12%] top-[3%] flex h-[8%] items-center justify-center shadow-[inset_0_0_0_2px_#d8d7ce,inset_0_0_0_5px_#efeee7]">
-                    <span className="text-lg leading-none font-medium tracking-[0.08em] text-[#b9bec3] [text-shadow:0_1px_0_#7d8287] sm:text-xl">
-                      {site.business.address?.street.split(" ")[0]}
-                    </span>
+                    {/* Drawn as part of the picture rather than as text, like the decal */}
+                    <svg viewBox="0 0 40 20" className="h-[70%] w-auto">
+                      {[
+                        { fill: "#7d8287", y: 15 },
+                        { fill: "#b9bec3", y: 14 },
+                      ].map(({ fill, y }) => (
+                        <text
+                          key={fill}
+                          x="20"
+                          y={y}
+                          textAnchor="middle"
+                          fontSize="15"
+                          fontWeight="500"
+                          letterSpacing="1.2"
+                          fill={fill}
+                        >
+                          {site.business.address?.street.split(" ")[0]}
+                        </text>
+                      ))}
+                    </svg>
                   </span>
                   {/* The glass, with the Fable decal */}
                   <span className="absolute inset-x-[12%] top-[14%] flex h-[35%] flex-col items-center justify-center gap-0.5 bg-[#2e3430] shadow-[inset_0_0_0_3px_#e2e1d8]">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { lessMotion } from "@/lib/motion";
 
 // A hand-drawn style map of downtown Portsmouth, in the same flat earth tones as the storefront:
 // Market Square with the North Church steeple, the streets around it out to the mill ponds, the
@@ -122,8 +123,7 @@ export function TownMap({
 }) {
   const bell = useRef<SVGGElement>(null);
   const tug = useRef<SVGGElement>(null);
-  const reduce = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = lessMotion;
 
   function ringBell() {
     if (reduce()) return;
@@ -150,294 +150,304 @@ export function TownMap({
     <div className="relative -rotate-1 bg-[#efe8d6] p-3 shadow-[0_1px_2px_rgba(0,0,0,.12),0_14px_36px_rgba(0,0,0,.12)] sm:p-4">
       <svg
         viewBox="0 0 900 600"
-        role="img"
+        role="group"
         aria-label="Illustrated map of downtown Portsmouth: Fable is at 92 Pleasant Street, by the Court Street corner, a short walk south of Market Square"
         className="h-auto w-full"
       >
         <g transform="translate(126 84) scale(0.72)">
-          {/* Land and the river */}
-          <rect x="-200" y="-160" width="1320" height="940" fill="#efe8d6" />
-          <path
-            d="M330 -160 C400 -70 440 -30 470 0 C520 50 560 90 640 150 C680 180 690 200 700 230 C730 290 760 330 790 450 C800 500 800 560 806 600 C810 650 820 700 830 780 L1000 780 L1000 -160 Z"
-            fill="#9db7b1"
-          />
-          <path
-            d="M330 -160 C400 -70 440 -30 470 0 C520 50 560 90 640 150 C680 180 690 200 700 230 C730 290 760 330 790 450 C800 500 800 560 806 600 C810 650 820 700 830 780"
-            fill="none"
-            stroke="#7f9f98"
-            strokeWidth="3"
-          />
-          {[
-            [800, 120],
-            [840, 260],
-            [860, 420],
-            [830, 540],
-          ].map(([x, y]) => (
+          {/* Everything but the directions link is drawing only; screen readers get the
+              description on the map instead of a jumble of street names */}
+          <g aria-hidden>
+            {/* Land and the river */}
+            <rect x="-200" y="-160" width="1320" height="940" fill="#efe8d6" />
             <path
-              key={`${x}-${y}`}
-              d={`M${x} ${y} q8 -5 16 0 q8 5 16 0`}
-              stroke="#c9dcd6"
-              strokeWidth="2"
-              fill="none"
+              d="M330 -160 C400 -70 440 -30 470 0 C520 50 560 90 640 150 C680 180 690 200 700 230 C730 290 760 330 790 450 C800 500 800 560 806 600 C810 650 820 700 830 780 L1000 780 L1000 -160 Z"
+              fill="#9db7b1"
             />
-          ))}
+            <path
+              d="M330 -160 C400 -70 440 -30 470 0 C520 50 560 90 640 150 C680 180 690 200 700 230 C730 290 760 330 790 450 C800 500 800 560 806 600 C810 650 820 700 830 780"
+              fill="none"
+              stroke="#7f9f98"
+              strokeWidth="3"
+            />
+            {[
+              [800, 120],
+              [840, 260],
+              [860, 420],
+              [830, 540],
+            ].map(([x, y]) => (
+              <path
+                key={`${x}-${y}`}
+                d={`M${x} ${y} q8 -5 16 0 q8 5 16 0`}
+                stroke="#c9dcd6"
+                strokeWidth="2"
+                fill="none"
+              />
+            ))}
 
-          {/* Kittery, Maine across the river, and the mill ponds */}
-          <path
-            d="M1000 -160 C985 0 1010 200 990 300 C978 450 1004 600 994 780 L1120 780 L1120 -160 Z"
-            fill="#efe8d6"
-          />
-          <path
-            d="M1000 -160 C985 0 1010 200 990 300 C978 450 1004 600 994 780"
-            fill="none"
-            stroke="#7f9f98"
-            strokeWidth="3"
-          />
-          <ellipse cx="30" cy="-112" rx="180" ry="44" fill="#9db7b1" />
-          <ellipse cx="320" cy="712" rx="150" ry="52" fill="#9db7b1" />
+            {/* Kittery, Maine across the river, and the mill ponds */}
+            <path
+              d="M1000 -160 C985 0 1010 200 990 300 C978 450 1004 600 994 780 L1120 780 L1120 -160 Z"
+              fill="#efe8d6"
+            />
+            <path
+              d="M1000 -160 C985 0 1010 200 990 300 C978 450 1004 600 994 780"
+              fill="none"
+              stroke="#7f9f98"
+              strokeWidth="3"
+            />
+            <ellipse cx="30" cy="-112" rx="180" ry="44" fill="#9db7b1" />
+            <ellipse cx="320" cy="712" rx="150" ry="52" fill="#9db7b1" />
 
-          {/* City blocks */}
-          {BLOCKS.map(([x, y, w, h]) => (
+            {/* City blocks */}
+            {BLOCKS.map(([x, y, w, h]) => (
+              <rect
+                key={`${x}-${y}`}
+                x={x}
+                y={y}
+                width={w}
+                height={h}
+                rx="6"
+                fill="#dcdcc0"
+              />
+            ))}
+
+            {/* Strawbery Banke, the old neighborhood south of Court Street */}
             <rect
-              key={`${x}-${y}`}
-              x={x}
-              y={y}
-              width={w}
-              height={h}
+              x="474"
+              y="452"
+              width="234"
+              height="118"
               rx="6"
-              fill="#dcdcc0"
+              fill="#c3cf9f"
             />
-          ))}
 
-          {/* Strawbery Banke, the old neighborhood south of Court Street */}
-          <rect
-            x="474"
-            y="452"
-            width="234"
-            height="118"
-            rx="6"
-            fill="#c3cf9f"
-          />
-
-          {/* Prescott Park, by the water */}
-          <path
-            d="M712 306 L744 304 C756 340 768 380 778 424 L744 426 C736 390 724 346 712 306 Z"
-            fill="#a9bf86"
-          />
-          {FLOWERS.map(([x, y, color]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" fill={color} />
-          ))}
-
-          {/* Streets: edge, then road */}
-          {STREETS.map(({ d }) => (
+            {/* Prescott Park, by the water */}
             <path
-              key={`edge-${d}`}
-              d={d}
+              d="M712 306 L744 304 C756 340 768 380 778 424 L744 426 C736 390 724 346 712 306 Z"
+              fill="#a9bf86"
+            />
+            {FLOWERS.map(([x, y, color]) => (
+              <circle key={`${x}-${y}`} cx={x} cy={y} r="3.5" fill={color} />
+            ))}
+
+            {/* Streets: edge, then road */}
+            {STREETS.map(({ d }) => (
+              <path
+                key={`edge-${d}`}
+                d={d}
+                stroke={ROAD_EDGE}
+                strokeWidth="18"
+                strokeLinecap="round"
+                fill="none"
+              />
+            ))}
+            <path
+              d="M420 190 C426 280 436 400 452 600 C456 650 462 710 470 780"
               stroke={ROAD_EDGE}
-              strokeWidth="18"
+              strokeWidth="20"
               strokeLinecap="round"
               fill="none"
             />
-          ))}
-          <path
-            d="M420 190 C426 280 436 400 452 600 C456 650 462 710 470 780"
-            stroke={ROAD_EDGE}
-            strokeWidth="20"
-            strokeLinecap="round"
-            fill="none"
-          />
-          {STREETS.map(({ d }) => (
+            {STREETS.map(({ d }) => (
+              <path
+                key={`road-${d}`}
+                d={d}
+                stroke={ROAD}
+                strokeWidth="14"
+                strokeLinecap="round"
+                fill="none"
+              />
+            ))}
             <path
-              key={`road-${d}`}
-              d={d}
+              d="M420 190 C426 280 436 400 452 600 C456 650 462 710 470 780"
               stroke={ROAD}
-              strokeWidth="14"
+              strokeWidth="16"
               strokeLinecap="round"
               fill="none"
             />
-          ))}
-          <path
-            d="M420 190 C426 280 436 400 452 600 C456 650 462 710 470 780"
-            stroke={ROAD}
-            strokeWidth="16"
-            strokeLinecap="round"
-            fill="none"
-          />
 
-          {/* Memorial Bridge over the river */}
-          <rect x="742" y="290" width="252" height="16" fill="#cfc8b8" />
-          {[760, 800, 840, 880, 920, 960].map((x) => (
-            <rect key={x} x={x} y="286" width="4" height="24" fill="#9c9585" />
-          ))}
+            {/* Memorial Bridge over the river */}
+            <rect x="742" y="290" width="252" height="16" fill="#cfc8b8" />
+            {[760, 800, 840, 880, 920, 960].map((x) => (
+              <rect
+                key={x}
+                x={x}
+                y="286"
+                width="4"
+                height="24"
+                fill="#9c9585"
+              />
+            ))}
 
-          {/* Market Square */}
-          <circle
-            cx="420"
-            cy="190"
-            r="22"
-            fill={ROAD}
-            stroke={ROAD_EDGE}
-            strokeWidth="2"
-          />
+            {/* Market Square */}
+            <circle
+              cx="420"
+              cy="190"
+              r="22"
+              fill={ROAD}
+              stroke={ROAD_EDGE}
+              strokeWidth="2"
+            />
 
-          {/* Trees */}
-          {TREES.map(([x, y]) => (
-            <g key={`${x}-${y}`}>
-              <circle cx={x} cy={y} r="7" fill="#7f9a5a" />
-              <circle cx={x - 2} cy={y - 2} r="3" fill="#9db474" />
-            </g>
-          ))}
+            {/* Trees */}
+            {TREES.map(([x, y]) => (
+              <g key={`${x}-${y}`}>
+                <circle cx={x} cy={y} r="7" fill="#7f9a5a" />
+                <circle cx={x - 2} cy={y - 2} r="3" fill="#9db474" />
+              </g>
+            ))}
 
-          {/* Street names */}
-          {STREETS.map(({ name, label: [x, y, angle] }) => (
+            {/* Street names */}
+            {STREETS.map(({ name, label: [x, y, angle] }) => (
+              <text
+                key={name}
+                x={x}
+                y={y}
+                transform={`rotate(${angle} ${x} ${y})`}
+                fill={LABEL}
+                fontSize="15"
+                fontWeight="600"
+                letterSpacing="2.5"
+              >
+                {name}
+              </text>
+            ))}
             <text
-              key={name}
-              x={x}
-              y={y}
-              transform={`rotate(${angle} ${x} ${y})`}
+              x="417"
+              y="244"
+              transform="rotate(84 417 244)"
               fill={LABEL}
               fontSize="15"
               fontWeight="600"
               letterSpacing="2.5"
             >
-              {name}
+              PLEASANT ST
             </text>
-          ))}
-          <text
-            x="417"
-            y="244"
-            transform="rotate(84 417 244)"
-            fill={LABEL}
-            fontSize="15"
-            fontWeight="600"
-            letterSpacing="2.5"
-          >
-            PLEASANT ST
-          </text>
-          <text
-            x="612"
-            y="22"
-            transform="rotate(44 612 22)"
-            fill="#5e7f78"
-            fontSize="19"
-            fontStyle="italic"
-            letterSpacing="3"
-          >
-            Piscataqua River
-          </text>
-          <text
-            x="750"
-            y="280"
-            fill="#5e7f78"
-            fontSize="12"
-            fontWeight="600"
-            letterSpacing="1.5"
-          >
-            MEMORIAL BRIDGE
-          </text>
-          <text
-            x="790"
-            y="318"
-            transform="rotate(70 790 318)"
-            fill="#4f6b2e"
-            fontSize="16"
-            fontStyle="italic"
-          >
-            Prescott Park
-          </text>
-
-          {/* The walk from the square to the door */}
-          <path
-            d={WALK}
-            stroke="#c27a4f"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray="1 9"
-            fill="none"
-            className="motion-safe:animate-map-walk"
-          />
-
-          {/* North Church; tap the steeple to ring the bell */}
-          <g onClick={ringBell} className="cursor-pointer">
-            {/* A generous tap area around the church, which is small on screen */}
-            <rect x="414" y="66" width="74" height="122" fill="transparent" />
-            <rect
-              x="434"
-              y="150"
-              width="34"
-              height="30"
-              fill="#f6f3ec"
-              stroke="#b9b29f"
-            />
-            <rect
-              x="444"
-              y="118"
-              width="14"
-              height="34"
-              fill="#f6f3ec"
-              stroke="#b9b29f"
-            />
-            <path d="M444 118 L451 86 L458 118 Z" fill="#8a9a9c" />
-            <line
-              x1="451"
-              y1="86"
-              x2="451"
-              y2="76"
-              stroke="#8a9a9c"
-              strokeWidth="2"
-            />
-            <g
-              ref={bell}
-              style={{ transformBox: "fill-box", transformOrigin: "top" }}
+            <text
+              x="612"
+              y="22"
+              transform="rotate(44 612 22)"
+              fill="#5e7f78"
+              fontSize="19"
+              fontStyle="italic"
+              letterSpacing="3"
             >
-              <path
-                d="M447 128 Q451 122 455 128 L456 136 L446 136 Z"
-                fill="#c9a24e"
-              />
-            </g>
-          </g>
-          <text
-            x="420"
-            y="230"
-            textAnchor="middle"
-            fill="#4a4737"
-            fontSize="18"
-            fontStyle="italic"
-          >
-            Market Square
-          </text>
+              Piscataqua River
+            </text>
+            <text
+              x="750"
+              y="280"
+              fill="#5e7f78"
+              fontSize="12"
+              fontWeight="600"
+              letterSpacing="1.5"
+            >
+              MEMORIAL BRIDGE
+            </text>
+            <text
+              x="790"
+              y="318"
+              transform="rotate(70 790 318)"
+              fill="#4f6b2e"
+              fontSize="16"
+              fontStyle="italic"
+            >
+              Prescott Park
+            </text>
 
-          {/* Tugboat on the river; tap to send it up the river and back */}
-          <g onClick={sendTug} className="cursor-pointer">
-            <g ref={tug}>
-              {/* A generous tap area that travels with the tug, which is small and bobbing */}
+            {/* The walk from the square to the door */}
+            <path
+              d={WALK}
+              stroke="#c27a4f"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray="1 9"
+              fill="none"
+              className="motion-safe:animate-map-walk"
+            />
+
+            {/* North Church; tap the steeple to ring the bell */}
+            <g onClick={ringBell} className="cursor-pointer">
+              {/* A generous tap area around the church, which is small on screen */}
+              <rect x="414" y="66" width="74" height="122" fill="transparent" />
               <rect
-                x="782"
-                y="170"
-                width="108"
-                height="84"
-                fill="transparent"
+                x="434"
+                y="150"
+                width="34"
+                height="30"
+                fill="#f6f3ec"
+                stroke="#b9b29f"
               />
-              <g className="motion-safe:animate-tug-bob">
+              <rect
+                x="444"
+                y="118"
+                width="14"
+                height="34"
+                fill="#f6f3ec"
+                stroke="#b9b29f"
+              />
+              <path d="M444 118 L451 86 L458 118 Z" fill="#8a9a9c" />
+              <line
+                x1="451"
+                y1="86"
+                x2="451"
+                y2="76"
+                stroke="#8a9a9c"
+                strokeWidth="2"
+              />
+              <g
+                ref={bell}
+                style={{ transformBox: "fill-box", transformOrigin: "top" }}
+              >
                 <path
-                  d="M806 214 L866 214 L858 230 L814 230 Z"
-                  fill="#b5533c"
-                />
-                <rect x="822" y="200" width="24" height="14" fill="#f1ece2" />
-                <rect x="826" y="204" width="6" height="5" fill="#7f9f98" />
-                <rect x="836" y="204" width="6" height="5" fill="#7f9f98" />
-                <rect x="848" y="194" width="6" height="20" fill="#2a2a28" />
-                <rect x="848" y="194" width="6" height="4" fill="#b5533c" />
-                <path
-                  d="M802 234 q10 -4 20 0 q10 4 20 0"
-                  stroke="#c9dcd6"
-                  strokeWidth="2"
-                  fill="none"
+                  d="M447 128 Q451 122 455 128 L456 136 L446 136 Z"
+                  fill="#c9a24e"
                 />
               </g>
             </g>
-          </g>
+            <text
+              x="420"
+              y="230"
+              textAnchor="middle"
+              fill="#4a4737"
+              fontSize="18"
+              fontStyle="italic"
+            >
+              Market Square
+            </text>
 
+            {/* Tugboat on the river; tap to send it up the river and back */}
+            <g onClick={sendTug} className="cursor-pointer">
+              <g ref={tug}>
+                {/* A generous tap area that travels with the tug, which is small and bobbing */}
+                <rect
+                  x="782"
+                  y="170"
+                  width="108"
+                  height="84"
+                  fill="transparent"
+                />
+                <g className="motion-safe:animate-tug-bob">
+                  <path
+                    d="M806 214 L866 214 L858 230 L814 230 Z"
+                    fill="#b5533c"
+                  />
+                  <rect x="822" y="200" width="24" height="14" fill="#f1ece2" />
+                  <rect x="826" y="204" width="6" height="5" fill="#7f9f98" />
+                  <rect x="836" y="204" width="6" height="5" fill="#7f9f98" />
+                  <rect x="848" y="194" width="6" height="20" fill="#2a2a28" />
+                  <rect x="848" y="194" width="6" height="4" fill="#b5533c" />
+                  <path
+                    d="M802 234 q10 -4 20 0 q10 4 20 0"
+                    stroke="#c9dcd6"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                </g>
+              </g>
+            </g>
+          </g>
           {/* Fable: the little white door, pinned; tap for directions */}
           <a
             href={directionsUrl}
@@ -483,6 +493,8 @@ export function TownMap({
                 rx="5"
                 fill="#fbfaf5"
                 stroke="#d6d0bd"
+                // A clear outline when the link has keyboard focus
+                className="group-focus-visible:stroke-[#3f4a1f] group-focus-visible:stroke-3"
               />
               <text
                 x="498"
@@ -506,32 +518,51 @@ export function TownMap({
               </text>
             </g>
           </a>
-
-          {/* Place names on the water and across it */}
-          <text
-            x="1046"
-            y="120"
-            transform="rotate(90 1046 120)"
-            fill={LABEL}
-            fontSize="16"
-            fontWeight="600"
-            letterSpacing="3"
-          >
-            KITTERY, MAINE
-          </text>
-          <text x="-40" y="-86" fill="#5e7f78" fontSize="17" fontStyle="italic">
-            North Mill Pond
-          </text>
-          <text x="250" y="700" fill="#5e7f78" fontSize="17" fontStyle="italic">
-            South Mill Pond
-          </text>
-          <text x="514" y="516" fill="#4f6b2e" fontSize="16" fontStyle="italic">
-            Strawbery Banke
-          </text>
+          <g aria-hidden>
+            {/* Place names on the water and across it */}
+            <text
+              x="1046"
+              y="120"
+              transform="rotate(90 1046 120)"
+              fill={LABEL}
+              fontSize="16"
+              fontWeight="600"
+              letterSpacing="3"
+            >
+              KITTERY, MAINE
+            </text>
+            <text
+              x="-40"
+              y="-86"
+              fill="#5e7f78"
+              fontSize="17"
+              fontStyle="italic"
+            >
+              North Mill Pond
+            </text>
+            <text
+              x="250"
+              y="700"
+              fill="#5e7f78"
+              fontSize="17"
+              fontStyle="italic"
+            >
+              South Mill Pond
+            </text>
+            <text
+              x="514"
+              y="516"
+              fill="#4f6b2e"
+              fontSize="16"
+              fontStyle="italic"
+            >
+              Strawbery Banke
+            </text>
+          </g>
         </g>
 
         {/* Compass */}
-        <g transform="translate(64 62)">
+        <g aria-hidden transform="translate(64 62)">
           <circle r="22" fill="#f6f3ec" stroke="#cfc6ad" />
           <path d="M0 -16 L5 0 L0 16 L-5 0 Z" fill="#c27a4f" />
           <path d="M0 0 L5 0 L0 16 L-5 0 Z" fill="#8a8470" />

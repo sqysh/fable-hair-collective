@@ -4,7 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Route } from "next";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   PiArrowLeftBold,
   PiChatCircleBold,
@@ -20,6 +20,7 @@ import { SqyshMascot } from "@/components/sqysh/sqysh-mascot";
 import { sendSiteFeedback, trackSqyshEvent } from "@/lib/sqysh/actions";
 import type { FeedbackKind, SqyshWidgetAction } from "@/lib/sqysh/widget";
 import { site } from "@/lib/site";
+import { useLessMotion } from "@/lib/motion";
 
 type View = "menu" | "about" | "form" | "sent";
 
@@ -93,7 +94,7 @@ const field = `w-full border border-border bg-background px-3 py-2 text-base tex
 // Reveals `text` a character at a time while `run` is on. Starts over when the text changes or
 // it runs again
 function useTypewriter(text: string, run: boolean) {
-  const reduced = useReducedMotion();
+  const reduced = useLessMotion();
   const [count, setCount] = useState(0);
   const line = run ? text : "";
   const [typed, setTyped] = useState(line);

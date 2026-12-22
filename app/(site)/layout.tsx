@@ -32,9 +32,18 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: hairSalonJsonLd() }}
       />
+      {/* Lets keyboard users jump past the header links on every page */}
+      <a
+        href="#main"
+        className="focus:bg-trim focus:text-wall sr-only z-60 px-4 py-3 text-sm font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
       {/* Full width so sections can bleed edge to edge; each one sets its own width with <Container> */}
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        {children}
+      </main>
       <SiteFooter />
       <SqyshWidget />
     </div>

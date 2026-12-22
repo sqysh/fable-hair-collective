@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { FooterRoom } from "@/components/footer-room";
 import { LinkBody } from "@/components/link-body";
+import { MotionToggle } from "@/components/motion-toggle";
 import { Container } from "@/components/ui/container";
 import { formatPhone, site } from "@/lib/site";
 
@@ -55,7 +56,7 @@ export function SiteFooter() {
             © <CurrentYear /> {site.name}
           </p>
           <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {site.nav.map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href} className="hover:text-[#efe8d6]">
@@ -67,6 +68,14 @@ export function SiteFooter() {
                 <Link href="/privacy" className="hover:text-[#efe8d6]">
                   <LinkBody>Privacy</LinkBody>
                 </Link>
+              </li>
+              <li>
+                <Link href="/accessibility" className="hover:text-[#efe8d6]">
+                  <LinkBody>Accessibility</LinkBody>
+                </Link>
+              </li>
+              <li>
+                <MotionToggle className="hover:text-[#efe8d6]" />
               </li>
             </ul>
           </nav>

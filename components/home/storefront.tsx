@@ -12,6 +12,7 @@ import {
   type RefObject,
 } from "react";
 import { hoursSummary } from "@/lib/hours";
+import { lessMotion, useLessMotion } from "@/lib/motion";
 
 // Height of the ground (street, curb, brick) under the storefront wall, in px
 export const SIDEWALK_HEIGHT = 88;
@@ -680,7 +681,7 @@ export function Handrail() {
 // The hanging sign as a damped pendulum swinging toward you and away (about one swing a second).
 // A light breeze keeps it moving a little; a tap pushes it away from you from wherever it is, so
 // it never jumps, and taps add up like pushing a swing. Returns the push. Holds still when the
-// visitor prefers reduced motion.
+// visitor prefers reduced motion or has paused the site's animations.
 const SWING_RATE = 2 * Math.PI; // radians per second: about one swing a second
 const SWING_DAMPING = 0.09;
 const MAX_SWING = 32; // degrees
@@ -688,9 +689,18 @@ const BREEZE = 5; // degrees
 
 function usePendulum(target: RefObject<HTMLDivElement | null>) {
   const motion = useRef({ angle: 0, speed: 0 });
+  const still = useLessMotion();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (still) {
+      // Paused or reduced motion: settle to hanging straight on the next frame
+      const settle = requestAnimationFrame(() => {
+        motion.current.angle = 0;
+        motion.current.speed = 0;
+        if (target.current) target.current.style.transform = "";
+      });
+      return () => cancelAnimationFrame(settle);
+    }
     let frame = 0;
     let last = performance.now();
     const step = (now: number) => {
@@ -713,7 +723,7 @@ function usePendulum(target: RefObject<HTMLDivElement | null>) {
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [target]);
+  }, [target, still]);
 
   return () => {
     // Negative is away from you
@@ -1154,7 +1164,7 @@ function useSpin() {
   const frame = useRef(0);
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
   const spin = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (lessMotion()) return;
     cancelAnimationFrame(frame.current);
     const start = performance.now();
     const step = (now: number) => {
