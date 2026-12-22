@@ -22,6 +22,7 @@ import {
 import { StylistMirror } from "@/components/home/stylist-mirror";
 import { WaitingRoom } from "@/components/home/waiting-room";
 import { OpenStatus } from "@/components/open-status";
+import { fitStreet } from "@/lib/fit-street";
 import { site } from "@/lib/site";
 
 // How long the door swing and the walk through the doorway take, so focus moves once you're inside
@@ -33,6 +34,7 @@ const ENTER_MS = 950;
 // so the door works the moment the page appears, before any JavaScript loads.
 export function FrontDoor() {
   const reduceMotion = useReducedMotion();
+  const hero = useRef<HTMLElement>(null);
   const toggleHolder = useRef<HTMLSpanElement>(null);
   const insideHeading = useRef<HTMLHeadingElement>(null);
 
@@ -60,6 +62,10 @@ export function FrontDoor() {
     };
   }, []);
 
+  // After client-side navigation the inline script never ran, so fit the storefront here; on a
+  // full page load this picks up the instance the script already started
+  useEffect(() => (hero.current ? fitStreet(hero.current) : undefined), []);
+
   function stepOutside() {
     const toggle = doorToggle();
     if (!toggle) return;
@@ -69,6 +75,7 @@ export function FrontDoor() {
 
   return (
     <section
+      ref={hero}
       aria-label="Welcome"
       className="front-door bg-wall text-on-wall short:h-[calc(100svh-5rem)]! short:min-h-105 shorter:min-h-72! relative h-175 overflow-hidden sm:h-225"
     >
@@ -155,11 +162,15 @@ export function FrontDoor() {
         <div
           aria-hidden
           style={{ bottom: SIDEWALK_HEIGHT + 12 }}
+          data-fit-top
           className="border-trim/40 shortest:bottom-14! absolute inset-x-6 top-6 border"
         />
         <Sidewalk />
 
-        <div className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 z-10 flex flex-col items-center gap-2 px-6 text-center sm:top-8 md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left">
+        <div
+          data-fit-avoid
+          className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 z-10 flex flex-col items-center gap-2 px-6 text-center sm:top-8 md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left"
+        >
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
           </h1>
@@ -183,7 +194,10 @@ export function FrontDoor() {
             Haircuts, color and curls. Walk-ins welcome.
           </p>
         </div>
-        <div className="short:hidden! pointer-events-none absolute top-[max(2.5rem,4%)] right-[6vw] z-10 hidden flex-col items-end gap-2 text-right md:flex">
+        <div
+          data-fit-avoid
+          className="short:hidden! pointer-events-none absolute top-[max(2.5rem,4%)] right-[6vw] z-10 hidden flex-col items-end gap-2 text-right md:flex"
+        >
           <OpenStatus className="text-on-wall text-sm font-medium" />
           <p className="text-wall-muted max-w-64 text-lg">
             Haircuts, color and curls. Walk-ins welcome.
@@ -204,7 +218,7 @@ export function FrontDoor() {
                 on its stretch of sidewalk, as on Pleasant Street. Both are drawn with the
                 storefront, so they shrink with it on smaller screens and show wherever there's
                 room beside it */}
-            <div className="relative">
+            <div data-fit="window" className="relative">
               <div
                 aria-hidden
                 className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-40"
@@ -221,13 +235,17 @@ export function FrontDoor() {
             </div>
           </div>
 
-          <div className="pointer-events-auto relative flex shrink-0 flex-col items-center">
+          <div
+            data-fit="door"
+            data-fit-keep
+            className="pointer-events-auto relative flex shrink-0 flex-col items-center"
+          >
             {/* Clicking anywhere on the entry ticks the checkbox. Hovering warms it and the handle,
                 as if light is spilling round the door; nothing moves until it opens */}
             <label
               htmlFor="front-door"
               aria-hidden
-              className="door-frame group bg-trim relative h-112.5 w-47.5 cursor-pointer shadow-[inset_0_0_0_6px_#e2e1d8] transition-shadow duration-500 hover:shadow-[inset_0_0_0_6px_#e2e1d8,0_0_48px_6px_rgba(241,230,204,0.35)] sm:h-132.5 sm:w-57.5"
+              className="door-frame group bg-trim relative h-112.5 w-47.5 cursor-pointer shadow-[inset_0_0_0_6px_#e2e1d8] transition-shadow duration-500 hover:shadow-[inset_0_0_0_6px_#e2e1d8,0_0_48px_6px_rgba(241,230,204,0.35)] sm:h-132.5 sm:w-57.5 md:h-151.5"
             >
               {/* Transom window */}
               <span className="absolute inset-x-[9%] top-[3%] h-[16%] bg-[#2e3430] shadow-[inset_0_0_0_6px_#f4f3ec,inset_0_0_0_7px_#cfcec5]">
@@ -276,7 +294,7 @@ export function FrontDoor() {
           </div>
 
           <div className="flex flex-1 items-end gap-10">
-            <div className="relative">
+            <div data-fit="pillar" data-fit-keep className="relative">
               {/* The neighbor on the right starts where the brick pillar ends */}
               <div
                 aria-hidden
@@ -285,18 +303,27 @@ export function FrontDoor() {
                 <NeighborRight />
               </div>
               <BrickPillar className="h-126 sm:h-155 md:h-174" />
-              <div className="pointer-events-auto absolute top-14 left-full origin-top-left max-sm:scale-75">
+              <div
+                data-fit="sign"
+                className="pointer-events-auto absolute top-14 left-full origin-top-left max-sm:scale-75"
+              >
                 <BladeSign />
               </div>
             </div>
             {/* The "walk-ins welcome!" sidewalk sign, at every size; on the narrowest phones it
                 sits just past the edge of the screen */}
-            <div aria-hidden style={{ marginBottom: -50 }}>
+            <div data-fit="chalk" aria-hidden style={{ marginBottom: -50 }}>
               <ChalkSign />
             </div>
           </div>
         </div>
       </div>
+      {/* Fits the storefront to this screen before the page first paints (see lib/fit-street) */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(${fitStreet.toString()})(document.currentScript.parentElement)`,
+        }}
+      />
     </section>
   );
 }

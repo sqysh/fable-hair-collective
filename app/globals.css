@@ -490,7 +490,7 @@ body {
    out, and the hero is a size container so everything below keys off that steady height rather
    than the screen's, so nothing jumps when the bar moves. As the hero gets shorter than 900px the
    storefront is drawn at --scene-k of full size, in steps, leaving the same room above it. The
-   doorway's middle sits 88px (the sidewalk) + 299px × k up from the bottom; the walk-in aims there
+   doorway's middle sits 88px (the sidewalk) + 337px × k up from the bottom; the walk-in aims there
    and zooms deeper the smaller the door is drawn */
 @media (min-width: 640px) and (min-height: 701px) {
   .front-door {
@@ -502,7 +502,7 @@ body {
   .front-door .door-facade {
     --scene-k: 0.88;
     --door-zoom: calc(5 / var(--scene-k));
-    transform-origin: 50% calc(100% - 88px - 299px * var(--scene-k));
+    transform-origin: 50% calc(100% - 88px - 337px * var(--scene-k));
   }
   .front-door .door-scene {
     scale: var(--scene-k);

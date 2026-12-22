@@ -207,7 +207,7 @@ export function ShopWindow() {
       aria-hidden
       className="pointer-events-auto flex w-100 shrink-0 flex-col"
     >
-      <div className="relative h-98.5 border-10 border-[#d4d5ce] bg-[#26302b] shadow-[inset_0_0_0_2px_#b9bab1] sm:h-120">
+      <div className="relative h-98.5 border-10 border-[#d4d5ce] bg-[#26302b] shadow-[inset_0_0_0_2px_#b9bab1] sm:h-120 md:h-139">
         {/* The transom pane across the top, level with the one over the door */}
         <div className="absolute inset-x-0 top-[17%] h-2 bg-[#d4d5ce] shadow-[0_1px_0_#b9bab1]" />
         {/* Track lighting along the ceiling, each spot throwing a soft cone of warm light */}
@@ -840,8 +840,8 @@ export function BladeSign() {
 
 // A glimpse of the buildings either side, in muted earth tones and fading out toward the edges of
 // the screen, so Fable's white door is the only one that reads as a door. At every size they
-// stand about 5% taller than Fable's brick pillar, which is drawn shorter below 768px wide, so
-// Fable never looks like the short building on the street. No signs: they're the
+// stand exactly as tall as Fable's brick pillar (BrickPillar in front-door.tsx: h-126 sm:h-155
+// md:h-174), so Fable's building and its neighbors share a roofline. No signs: they're the
 // neighbors.
 // Each fades sideways toward the screen edge and upward, so neither has a hard edge
 const FADE_UP = "linear-gradient(to bottom, transparent, black 18%)";
@@ -999,7 +999,7 @@ export function NeighborLeft({ className = "" }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 -20 560 540"
-      className={`h-132.25 w-137.25 sm:h-162.75 sm:w-168.75 md:h-182.25 md:w-189 ${className}`}
+      className={`h-126 w-130.75 sm:h-155 sm:w-160.75 md:h-174 md:w-180.5 ${className}`}
       style={FADE_LEFT}
     >
       <Clapboard
@@ -1096,7 +1096,7 @@ export function NeighborRight({ className = "" }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 -20 560 540"
-      className={`h-132.25 w-137.25 sm:h-162.75 sm:w-168.75 md:h-182.25 md:w-189 ${className}`}
+      className={`h-126 w-130.75 sm:h-155 sm:w-160.75 md:h-174 md:w-180.5 ${className}`}
       style={FADE_RIGHT}
     >
       <rect x="0" y="0" width="236" height="520" fill="#5a5748" />
