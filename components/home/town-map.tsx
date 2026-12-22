@@ -453,7 +453,8 @@ export function TownMap({
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Directions to Fable, 92 Pleasant Street"
+            // Starts with the card's own words, so voice control users can say what they see
+            aria-label="Fable, 92 Pleasant St: directions"
             className="group outline-none"
           >
             <circle

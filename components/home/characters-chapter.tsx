@@ -33,7 +33,8 @@ export function CharactersChapter() {
                     src={portrait}
                     alt={`Portrait of ${name}`}
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    // Their real width in the grid inside the page container, so phones get a smaller file
+                    sizes="(min-width: 1152px) 347px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 32px)"
                     className="object-cover"
                   />
                 </div>

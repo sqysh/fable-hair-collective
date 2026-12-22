@@ -4,10 +4,13 @@ import { SiteHeader } from "@/components/site-header";
 import { SqyshWidget } from "@/components/sqysh/sqysh-widget";
 import { hairSalonJsonLd } from "@/lib/structured-data";
 
+// Only Bodoni Moda is preloaded: it draws "Come in.", the first thing the home page shows. The
+// others load as they're needed, so they don't hold up that headline on slow phones
 const marcellus = Marcellus({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-marcellus",
+  preload: false,
 });
 
 // The home page's editorial display face and its handwritten notes
@@ -20,6 +23,7 @@ const bodoni = Bodoni_Moda({
 const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-caveat",
+  preload: false,
 });
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
