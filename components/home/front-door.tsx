@@ -157,30 +157,7 @@ export function FrontDoor() {
         />
         <Sidewalk />
 
-        {/* The neighbors either side, fading out toward the edges */}
-        <div
-          style={{ bottom: SIDEWALK_HEIGHT, right: "calc(50% + 515px)" }}
-          className="absolute hidden opacity-55 lg:block"
-        >
-          <NeighborLeft />
-        </div>
-        <div
-          style={{ bottom: SIDEWALK_HEIGHT, left: "calc(50% + 187px)" }}
-          className="absolute hidden opacity-55 lg:block"
-        >
-          <NeighborRight />
-        </div>
-        {/* The hydrant stands on the neighbor's stretch of sidewalk, as on Pleasant Street, not
-            in front of the salon. Hidden on short screens, where the storefront shrinks and this
-            would tower over it */}
-        <div
-          style={{ bottom: SIDEWALK_HEIGHT - 40, right: "calc(50% + 530px)" }}
-          className="short:hidden! absolute hidden lg:block"
-        >
-          <Hydrant />
-        </div>
-
-        <div className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left">
+        <div className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 z-10 flex flex-col items-center gap-2 px-6 text-center md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left">
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
           </h1>
@@ -218,10 +195,28 @@ export function FrontDoor() {
             heading, so the whole door fits above the browser's bars */}
         <div
           style={{ bottom: SIDEWALK_HEIGHT }}
-          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! shortest:scale-25! pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
+          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! shortest:scale-25! pointer-events-none absolute inset-x-0 isolate flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
           <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
-            <ShopWindow />
+            {/* The neighbor on the left butts up against the shop window, and the hydrant stands
+                on its stretch of sidewalk, as on Pleasant Street. Both are drawn with the
+                storefront, so they shrink with it on smaller screens and show wherever there's
+                room beside it */}
+            <div className="relative">
+              <div
+                aria-hidden
+                className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-55"
+              >
+                <NeighborLeft />
+              </div>
+              <div
+                style={{ bottom: -40 }}
+                className="absolute right-[calc(100%+15px)]"
+              >
+                <Hydrant />
+              </div>
+              <ShopWindow />
+            </div>
           </div>
 
           <div className="pointer-events-auto relative flex shrink-0 flex-col items-center">
@@ -280,6 +275,13 @@ export function FrontDoor() {
 
           <div className="flex flex-1 items-end gap-10">
             <div className="relative">
+              {/* The neighbor on the right starts where the brick pillar ends */}
+              <div
+                aria-hidden
+                className="pointer-events-auto absolute bottom-0 left-full -z-10 opacity-55"
+              >
+                <NeighborRight />
+              </div>
               <BrickPillar className="h-126 sm:h-155 md:h-174" />
               <div className="pointer-events-auto absolute top-14 left-full origin-top-left max-sm:scale-75">
                 <BladeSign />
