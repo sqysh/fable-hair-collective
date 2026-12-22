@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { BookLink } from "@/components/book-link";
 import { LinkBody } from "@/components/link-body";
+import { MobileNav } from "@/components/mobile-nav";
 import { Container } from "@/components/ui/container";
 import { site } from "@/lib/site";
 
 export function SiteHeader() {
   return (
-    <header className="border-border border-b">
-      <Container className="flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
+    <header className="border-border relative border-b">
+      <Container className="flex items-center gap-x-4 py-4 md:gap-x-8">
         <Link href="/" className="mr-auto flex flex-col leading-none">
           <span className="text-2xl font-medium tracking-tight">
             {site.shortName}
@@ -17,10 +18,8 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav
-          aria-label="Main"
-          className="order-last w-full sm:order-0 sm:w-auto"
-        >
+        {/* Inline on wider screens; phones get the Menu button instead */}
+        <nav aria-label="Main" className="hidden md:block">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {site.nav.map(({ href, label }) => (
               <li key={href}>
@@ -33,6 +32,7 @@ export function SiteHeader() {
         </nav>
 
         <BookLink className="bg-accent text-accent-contrast rounded-md px-4 py-2.5 text-sm font-medium hover:opacity-90" />
+        <MobileNav className="md:hidden" />
       </Container>
     </header>
   );
