@@ -207,7 +207,7 @@ export function FrontDoor() {
             <div className="relative">
               <div
                 aria-hidden
-                className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-55"
+                className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-40"
               >
                 <NeighborLeft />
               </div>
@@ -280,7 +280,7 @@ export function FrontDoor() {
               {/* The neighbor on the right starts where the brick pillar ends */}
               <div
                 aria-hidden
-                className="pointer-events-auto absolute bottom-0 left-full -z-10 opacity-55"
+                className="pointer-events-auto absolute bottom-0 left-full -z-10 opacity-40"
               >
                 <NeighborRight />
               </div>
