@@ -721,22 +721,9 @@ function usePendulum(target: RefObject<HTMLDivElement | null>) {
   };
 }
 
-// Laurel leaves around the sign's ring, positioned once and rounded so the server and the
-// browser draw exactly the same numbers
-const signLeaves = [150, 168, 186, 204, 222, 240]
-  .flatMap((angle) => [
-    { angle, side: -1 },
-    { angle: 180 - angle, side: 1 },
-  ])
-  .map(({ angle, side }) => {
-    const rad = (angle * Math.PI) / 180;
-    const x = Math.round(28 * Math.cos(rad) * 100) / 100;
-    const y = Math.round(-28 * Math.sin(rad) * 100) / 100;
-    return { key: `${angle}-${side}`, x, y, rotate: -angle + 90 + side * 35 };
-  });
-
 // The hanging blade sign off the brick pillar: an iron scroll bracket and a painted board with
-// the laurel ring and "Fable", swinging on its chains. Drawn face-on, as an illustration would.
+// "Fable / Hair Collective" in plain lettering, swinging on its chains. Only lettering, no logo:
+// it's an illustration flourish, not a copy of the salon's mark. Drawn face-on, as an illustration would.
 export function BladeSign() {
   const swing = useRef<HTMLDivElement>(null);
   const push = usePendulum(swing);
@@ -821,40 +808,22 @@ export function BladeSign() {
             stroke="#f4f3ec"
             strokeWidth="1.5"
           />
-          {/* Gold laurel ring, open at the top like the logo */}
-          <g transform="translate(52 54)">
-            <path
-              d="M -24 -14 A 28 28 0 1 0 24 -14"
-              stroke="#c9a24e"
-              strokeWidth="1.4"
-              fill="none"
-            />
-            {signLeaves.map(({ key, x, y, rotate }) => (
-              <ellipse
-                key={key}
-                cx={x}
-                cy={y}
-                rx="5"
-                ry="2"
-                fill="#c9a24e"
-                transform={`rotate(${rotate} ${x} ${y})`}
-              />
-            ))}
-          </g>
+          {/* Painted lettering: "Fable" over a thin rule and "Hair Collective" */}
           <text
             x="52"
-            y="60"
+            y="66"
             textAnchor="middle"
             className="font-editorial"
-            fontSize="19"
+            fontSize="28"
             fontStyle="italic"
             fill="#f4f3ec"
           >
             Fable
           </text>
+          <rect x="30" y="74" width="44" height="0.8" fill="#dfe1cf" />
           <text
             x="52"
-            y="106"
+            y="88"
             textAnchor="middle"
             fontSize="6"
             fontWeight="600"
@@ -1247,7 +1216,8 @@ function Outlet({
   );
 }
 
-// The yellow fire hydrant out on the sidewalk, as on Pleasant Street. A tap spins it round
+// The yellow fire hydrant with its white bonnet, out on the neighbor's sidewalk as on Pleasant
+// Street. A tap spins it round
 // once, its outlets turning round the barrel while the light on it stays put, and sends a
 // little water spouting out of the top.
 export function Hydrant() {
@@ -1279,6 +1249,13 @@ export function Hydrant() {
             <stop offset="0.6" stopColor="#e0b23c" />
             <stop offset="1" stopColor="#a47a19" />
           </linearGradient>
+          {/* The white bonnet and top flange, lit the same way */}
+          <linearGradient id="hydrant-cap">
+            <stop offset="0" stopColor="#c9cac4" />
+            <stop offset="0.3" stopColor="#ffffff" />
+            <stop offset="0.6" stopColor="#efefea" />
+            <stop offset="1" stopColor="#aeafa8" />
+          </linearGradient>
           <linearGradient id="hydrant-trim">
             <stop offset="0" stopColor="#a47a19" />
             <stop offset="0.35" stopColor="#dcae42" />
@@ -1288,15 +1265,15 @@ export function Hydrant() {
         <ellipse cx="17" cy="54" rx="13" ry="2" fill="#000" opacity="0.2" />
         {/* Outlets turned away from you sit behind the barrel */}
         {outlets(false)}
-        <path d="M9 14 Q17 2 25 14 Z" fill="url(#hydrant-body)" />
-        <rect x="15.5" y="3" width="3" height="4" fill="url(#hydrant-trim)" />
+        <path d="M9 14 Q17 2 25 14 Z" fill="url(#hydrant-cap)" />
+        <rect x="15.5" y="3" width="3" height="4" fill="url(#hydrant-cap)" />
         <rect
           x="7"
           y="14"
           width="20"
           height="4"
           rx="1"
-          fill="url(#hydrant-trim)"
+          fill="url(#hydrant-cap)"
         />
         <rect x="10" y="18" width="14" height="30" fill="url(#hydrant-body)" />
         <rect

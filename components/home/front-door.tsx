@@ -170,6 +170,15 @@ export function FrontDoor() {
         >
           <NeighborRight />
         </div>
+        {/* The hydrant stands on the neighbor's stretch of sidewalk, as on Pleasant Street, not
+            in front of the salon. Hidden on short screens, where the storefront shrinks and this
+            would tower over it */}
+        <div
+          style={{ bottom: SIDEWALK_HEIGHT - 40, right: "calc(50% + 530px)" }}
+          className="short:hidden! absolute hidden lg:block"
+        >
+          <Hydrant />
+        </div>
 
         <div className="tight:top-5 tight:gap-1.5 short:top-[4%]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center sm:top-6 md:top-[4%] md:left-[6vw] md:items-start md:text-left">
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
@@ -212,9 +221,6 @@ export function FrontDoor() {
           className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
           <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
-            <div style={{ marginBottom: -40 }} className="hidden lg:block">
-              <Hydrant />
-            </div>
             <ShopWindow />
           </div>
 
