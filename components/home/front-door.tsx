@@ -181,11 +181,23 @@ export function FrontDoor() {
             aria-hidden
             className="font-hand short:text-2xl tight:text-2xl mt-1 text-3xl"
           >
-            tap the door <span className="short:hidden md:hidden">↓</span>
-            {/* U+FE0E keeps iOS from drawing the arrow as an emoji */}
-            <span className="short:inline hidden md:inline">
-              {"\u2198\uFE0E"}
-            </span>
+            tap the door{" "}
+            {/* A hand-drawn arrow, pointing down under a centered heading and down-right
+                beside it; lib/fit-street turns it to aim straight at the door */}
+            <svg
+              data-fit-arrow
+              viewBox="0 0 32 16"
+              className="short:rotate-35 ml-1 inline-block h-[0.55em] w-[1.1em] rotate-90 align-middle md:rotate-35"
+            >
+              <path
+                d="M2 9 C 10 6, 20 6, 28 8 M21 3 L29 8 L22 13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </p>
           <OpenStatus className="text-on-wall short:inline-flex! text-sm font-medium md:hidden" />
           {/* On short wide screens the status and tagline join the heading on the left,
@@ -221,7 +233,7 @@ export function FrontDoor() {
             <div data-fit="window" className="relative">
               <div
                 aria-hidden
-                className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-40"
+                className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-30"
               >
                 <NeighborLeft />
               </div>
@@ -298,7 +310,7 @@ export function FrontDoor() {
               {/* The neighbor on the right starts where the brick pillar ends */}
               <div
                 aria-hidden
-                className="pointer-events-auto absolute bottom-0 left-full -z-10 opacity-40"
+                className="pointer-events-auto absolute bottom-0 left-full -z-10 opacity-30"
               >
                 <NeighborRight />
               </div>

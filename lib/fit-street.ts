@@ -8,7 +8,8 @@
 // It runs twice: inlined as a script at the end of the hero, so the page is fitted before it first
 // paints, and from the hero's effect after client-side navigation. Because the inline copy is this
 // function's own source, it must stay self-contained: no imports, nothing from outside its body.
-// The result goes into a <style> in <head>, so React's markup is never touched.
+// It also turns the "tap the door" arrow to point at the door. The result goes into a <style> in
+// <head>, so React's markup is never touched.
 export function fitStreet(hero: HTMLElement): () => void {
   const owner = hero as HTMLElement & { fitStreetDispose?: () => void };
   if (owner.fitStreetDispose) return owner.fitStreetDispose;
@@ -118,7 +119,22 @@ export function fitStreet(hero: HTMLElement): () => void {
         heroBox.width / (doorRight - doorLeft),
         heroBox.height / (doorBottom - doorTop),
       );
+    // Turn the "tap the door" arrow to point at the middle of the doorway
+    const arrow = hero.querySelector("[data-fit-arrow]");
+    const arrowBox = arrow?.getBoundingClientRect();
+    const aim =
+      arrowBox && arrowBox.width > 0
+        ? `.front-door [data-fit-arrow]{rotate:${ROUND(
+            (Math.atan2(
+              centerY - (arrowBox.top + arrowBox.height / 2),
+              centerX - (arrowBox.left + arrowBox.width / 2),
+            ) *
+              180) /
+              Math.PI,
+          )}deg!important}`
+        : "";
     style.textContent =
+      aim +
       `.front-door .door-scene{scale:${k}!important;translate:${ROUND(x)}px 0!important}` +
       `.front-door .door-facade{--door-zoom:${ROUND(zoom)}!important;` +
       `--door-shift:${ROUND(heroBox.left + heroBox.width / 2 - centerX)}px!important;` +
