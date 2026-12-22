@@ -1,12 +1,18 @@
 import { ChapterHeading } from "@/components/home/chapter-heading";
+import { TownMap } from "@/components/home/town-map";
 import { OpenStatus } from "@/components/open-status";
 import { Container } from "@/components/ui/container";
 import { hoursSummary } from "@/lib/hours";
 import { formatPhone, site } from "@/lib/site";
 
-// Where to find the salon, with the address written on a postcard
+// Where to find the salon: hours and address beside an illustrated map of downtown Portsmouth
 export function FindingFable() {
   const { address, telephone, hours } = site.business;
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    [site.name, address?.street, address?.city, address?.region]
+      .filter(Boolean)
+      .join(", "),
+  )}`;
 
   return (
     <section
@@ -14,8 +20,8 @@ export function FindingFable() {
       id="visit"
       className="border-border border-t py-24 sm:py-36"
     >
-      <Container className="grid items-center gap-16 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-        <div className="flex flex-col gap-6">
+      <Container className="flex flex-col gap-12 lg:gap-14">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <ChapterHeading
             id="visit-title"
             chapter="Chapter IV"
@@ -29,66 +35,54 @@ export function FindingFable() {
             Downtown Portsmouth, on Pleasant Street. Walk-ins welcome, and
             there&apos;s always something to drink while you wait.
           </p>
-          {hours.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <OpenStatus className="text-accent font-medium" />
-              <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1">
-                <dt className="text-accent pt-1 text-xs font-semibold tracking-[0.24em] uppercase">
-                  Hours
-                </dt>
-                <dd>
-                  {hoursSummary(hours).map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </dd>
-              </dl>
-            </div>
-          )}
         </div>
 
-        <div className="flex -rotate-1 flex-wrap bg-[#fbfaf5] text-[#1b1c16] shadow-[0_1px_2px_rgba(0,0,0,.12),0_14px_36px_rgba(0,0,0,.1)]">
-          <div className="flex flex-[1_1_220px] flex-col justify-between gap-6 border-[#d6d8cc] p-8 sm:border-r">
-            <p className="font-hand text-3xl leading-tight">
-              Can&apos;t wait to hear your story.
-            </p>
-            <p className="font-hand text-3xl">— everyone at {site.shortName}</p>
-          </div>
-          <div className="flex flex-[1_1_240px] flex-col gap-3 px-8 pt-6 pb-8">
-            <div
-              aria-hidden
-              className="flex h-24 w-20 items-center justify-center self-end border-2 border-dashed border-[#9b9d90]"
-            >
-              <span className="font-editorial text-4xl text-[#565d33] italic">
-                F
-              </span>
-            </div>
-            <address className="flex flex-col text-lg not-italic">
-              <span className="border-b border-[#d6d8cc] py-2">
-                {site.name}
-              </span>
+        {/* The map across the full width, with the details on its key card */}
+        <TownMap directionsUrl={directionsUrl}>
+          <div className="flex flex-col gap-5">
+            <p className="font-editorial text-3xl italic">Finding us</p>
+            {hours.length > 0 && (
+              <div className="flex flex-col gap-1.5">
+                <OpenStatus className="font-medium text-[#3f4a1f]" />
+                <dl className="grid grid-cols-[max-content_1fr] gap-x-5 gap-y-1">
+                  <dt className="pt-1 text-xs font-semibold tracking-[0.24em] text-[#565d33] uppercase">
+                    Hours
+                  </dt>
+                  <dd>
+                    {hoursSummary(hours).map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </dd>
+                </dl>
+              </div>
+            )}
+            <address className="flex flex-col gap-0.5 text-lg not-italic">
               {address && (
                 <>
-                  <span className="border-b border-[#d6d8cc] py-2">
-                    {address.street}
-                  </span>
-                  <span className="border-b border-[#d6d8cc] py-2">
+                  <span>{address.street}</span>
+                  <span>
                     {address.city}, {address.region} {address.postalCode}
                   </span>
                 </>
               )}
               {telephone && (
-                <a
-                  href={`tel:${telephone}`}
-                  className="border-b border-[#d6d8cc] py-2 hover:opacity-70"
-                >
+                <a href={`tel:${telephone}`} className="hover:opacity-70">
                   {formatPhone(telephone)}
                 </a>
               )}
             </address>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center bg-[#565d33] px-6 text-xs font-semibold tracking-[0.24em] text-[#f4f3ec] uppercase hover:opacity-90"
+            >
+              Get directions
+            </a>
           </div>
-        </div>
+        </TownMap>
       </Container>
     </section>
   );

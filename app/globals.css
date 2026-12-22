@@ -185,6 +185,40 @@
     }
   }
 
+  /* The Finding Fable map: the dotted walk marching toward the door, a soft ping around the pin,
+     and the tugboat bobbing on the river */
+  --animate-map-walk: map-walk 1.2s linear infinite;
+  --animate-map-ping: map-ping 2.4s ease-out infinite;
+  --animate-tug-bob: tug-bob 2.6s ease-in-out infinite alternate;
+
+  @keyframes map-walk {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+
+  @keyframes map-ping {
+    from {
+      scale: 0.6;
+      opacity: 0.6;
+    }
+    to {
+      scale: 2.2;
+      opacity: 0;
+    }
+  }
+
+  @keyframes tug-bob {
+    from {
+      translate: 0 0;
+      rotate: -0.8deg;
+    }
+    to {
+      translate: 0 -1px;
+      rotate: 0.8deg;
+    }
+  }
+
   /* Watering the fig: the can swings in over the pot, tips to pour while drops fall, and leaves */
   --animate-can-pour: can-pour 1.8s ease-in-out both;
   --animate-pour-drop: pour-drop 0.45s ease-in infinite;
