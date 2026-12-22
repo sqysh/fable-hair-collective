@@ -7,7 +7,8 @@ import { FigTree, useBlip } from "@/components/home/storefront";
 // couch with its channelled back, a fig behind it, a black oval coffee table on a shag rug, and
 // across the room a tan stool beside the black coffee cabinet with its little drinks fridge.
 // It sits on the dark wood floor along the bottom of the room, either side of the styling chairs;
-// on smaller screens there's only room for the floor, so the chairs still have something to stand on.
+// on smaller screens there's only room for the floor (and, from tablet width, the fig), so the
+// chairs still have something to stand on.
 // The fig, the mints, the coffee maker and the drinks fridge each do something when tapped.
 export function WaitingRoom() {
   return (
@@ -17,9 +18,12 @@ export function WaitingRoom() {
     >
       <WoodFloor />
 
+      {/* The fig shows from tablet width up: in the left corner of the floor, behind the couch
+          once there's room for it, or between the text and the stations on short wide screens */}
+      <WaterableFig className="short:bottom-12! short:left-[42.5%]! short:h-72! short:w-24! absolute hidden h-82.5 w-27.5 sm:bottom-10 sm:left-[2%] sm:block lg:bottom-27.5" />
+
       <div className="absolute inset-0 hidden lg:block">
-        {/* Left: fig, rug, couch, coffee table */}
-        <WaterableFig className="absolute bottom-27.5 left-[2%] h-82.5 w-27.5" />
+        {/* Left: rug, couch, coffee table */}
         <div className="absolute bottom-2.5 left-[3%] h-17.5 w-130 bg-[#e6dfd0] opacity-90 [clip-path:polygon(8%_0,92%_0,100%_100%,0_100%)] dark:opacity-60">
           <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0,transparent_5px,rgba(120,100,70,0.12)_5px,rgba(120,100,70,0.12)_7px)]" />
         </div>

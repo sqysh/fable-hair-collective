@@ -1,20 +1,23 @@
 import { ChapterHeading } from "@/components/home/chapter-heading";
 import { Container } from "@/components/ui/container";
 import { getReviews } from "@/components/google-reviews";
+import { ReviewPearls } from "@/components/home/review-pearls";
 
-// Each note is pinned at its own angle and height, like paper on the salon wall
-const pins = [
-  { tilt: "rotate-[-2.5deg]", drop: "" },
-  { tilt: "rotate-[1.8deg]", drop: "md:mt-9" },
-  { tilt: "rotate-[-1.2deg]", drop: "md:mt-2.5" },
-];
+// As many letters as the plant has room for pearls
+const MAX_LETTERS = 12;
 
-// The newest Google reviews, as letters taped to the moss wall
+// The newest Google reviews, each one a pearl on a big string-of-pearls plant on a live-edge
+// shelf, like the ones under the salon's mirrors; tap a pearl to read its letter
 export async function LettersChapter() {
   const { profile, reviews } = await getReviews();
   const letters = reviews
     .filter((review) => review.comment)
-    .slice(0, pins.length);
+    .slice(0, MAX_LETTERS)
+    .map(({ id, comment, reviewerName }) => ({
+      id,
+      comment: comment!,
+      reviewerName,
+    }));
   if (letters.length === 0) return null;
 
   return (
@@ -47,28 +50,7 @@ export async function LettersChapter() {
           )}
         </div>
 
-        <ul className="grid items-start gap-12 md:grid-cols-3 md:gap-10">
-          {letters.map((review, i) => (
-            <li
-              key={review.id}
-              className={`relative bg-[#fbfaf5] px-8 pt-9 pb-7 text-[#1b1c16] shadow-[0_1px_2px_rgba(0,0,0,.15),0_10px_24px_rgba(0,0,0,.12)] ${pins[i].tilt} ${pins[i].drop}`}
-            >
-              <span
-                aria-hidden
-                className="absolute -top-3.5 left-1/2 h-7 w-24 -translate-x-1/2 -rotate-3 bg-[rgba(214,200,160,.7)]"
-              />
-              <figure className="flex flex-col gap-4">
-                <p className="font-editorial text-2xl italic">Dear Fable,</p>
-                <blockquote className="line-clamp-10 leading-relaxed whitespace-pre-line">
-                  {review.comment}
-                </blockquote>
-                <figcaption className="mt-1 text-[11px] font-semibold tracking-[0.24em] text-[#4a4c42] uppercase">
-                  {review.reviewerName} · Google review
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <ReviewPearls letters={letters} />
 
         {profile?.mapsUrl && (
           <a

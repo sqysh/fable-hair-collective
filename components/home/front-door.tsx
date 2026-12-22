@@ -25,7 +25,7 @@ import { OpenStatus } from "@/components/open-status";
 import { site } from "@/lib/site";
 
 // How long the door swing and the walk through the doorway take, so focus moves once you're inside
-const ENTER_MS = 1900;
+const ENTER_MS = 950;
 
 // The home page opens on the salon's front door. Opening it swings the door into the shop on its right hinge,
 // walks the view through the doorway and lands in the green room, where the salon video plays.
@@ -112,7 +112,7 @@ export function FrontDoor() {
           >
             Welcome <span className="italic">in.</span>
           </h2>
-          <p className="text-wall-muted short:row-start-4 max-w-md text-lg">
+          <p className="text-wall-muted short:row-start-4 short:max-w-xs max-w-md text-lg">
             Pick a chair. Haircuts, color and curls, no fuss.
           </p>
           <ul className="short:col-start-2 short:row-span-full short:mt-0! short:self-end mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
