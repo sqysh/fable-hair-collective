@@ -243,9 +243,6 @@ export function ShopWindow() {
         </span>
         {/* Reflections of the street on the glass */}
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.09)_30%,rgba(255,255,255,0.09)_44%,transparent_44%,transparent_58%,rgba(255,255,255,0.05)_58%,rgba(255,255,255,0.05)_64%,transparent_64%)]" />
-        <p className="font-editorial absolute top-[44%] right-[8%] text-2xl text-[#f4f3ec]/85 italic">
-          Fable
-        </p>
         {/* The whole pane takes the tap */}
         <span
           onClick={lights.trigger}
