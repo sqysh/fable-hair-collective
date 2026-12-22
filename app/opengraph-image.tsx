@@ -6,5 +6,9 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOgImage({ title: "Cuts, color & styling" });
+  return renderOgImage({
+    title: "Come",
+    accent: "in.",
+    note: "tap the door →",
+  });
 }
