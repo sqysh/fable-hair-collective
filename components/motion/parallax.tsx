@@ -1,6 +1,13 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import Image, { type ImageProps } from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 
@@ -14,11 +21,18 @@ type ScrollLinkedOptions = {
 };
 
 // A px value that follows an element's journey through the viewport.
-export function useScrollLinked<T extends HTMLElement>({ from, to, smooth = true }: ScrollLinkedOptions) {
+export function useScrollLinked<T extends HTMLElement>({
+  from,
+  to,
+  smooth = true,
+}: ScrollLinkedOptions) {
   const ref = useRef<T>(null);
   const reduceMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
   const target = useTransform(scrollYProgress, [0, 1], [from, to]);
 
   // Server and first client render both sit at 0 so hydration matches; once mounted,
@@ -44,8 +58,15 @@ type ParallaxOptions = {
   smooth?: boolean;
 };
 
-export function useParallax<T extends HTMLElement>({ offset = 60, smooth = true }: ParallaxOptions = {}) {
-  const { ref, value } = useScrollLinked<T>({ from: offset, to: -offset, smooth });
+export function useParallax<T extends HTMLElement>({
+  offset = 60,
+  smooth = true,
+}: ParallaxOptions = {}) {
+  const { ref, value } = useScrollLinked<T>({
+    from: offset,
+    to: -offset,
+    smooth,
+  });
   return { ref, y: value };
 }
 
@@ -68,19 +89,35 @@ export function Parallax({ children, className, ...options }: ParallaxProps) {
 
 type ParallaxImageProps = ParallaxOptions &
   Omit<ImageProps, "fill" | "width" | "height" | "className" | "style"> & {
-    // Sizes the visible frame, e.g. "aspect-[16/10] rounded-md"
+    // Sizes the visible frame, e.g. "aspect-16/10 rounded-md"
     className?: string;
   };
 
 // An image that slides slower than the page inside a fixed frame. The image is
 // oversized by `offset` top and bottom so its edges never show.
-export function ParallaxImage({ offset = 60, smooth = true, className = "", sizes = "100vw", alt, ...image }: ParallaxImageProps) {
+export function ParallaxImage({
+  offset = 60,
+  smooth = true,
+  className = "",
+  sizes = "100vw",
+  alt,
+  ...image
+}: ParallaxImageProps) {
   const { ref, y } = useParallax<HTMLDivElement>({ offset, smooth });
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div className="absolute inset-x-0" style={{ y, top: `${-offset}px`, bottom: `${-offset}px` }}>
-        <Image fill sizes={sizes} alt={alt} className="object-cover" {...image} />
+      <motion.div
+        className="absolute inset-x-0"
+        style={{ y, top: `${-offset}px`, bottom: `${-offset}px` }}
+      >
+        <Image
+          fill
+          sizes={sizes}
+          alt={alt}
+          className="object-cover"
+          {...image}
+        />
       </motion.div>
     </div>
   );
@@ -97,7 +134,13 @@ type ScrollMarqueeProps = {
 
 // A row that slides sideways as you scroll, instead of on its own. Give it enough
 // content to stay wider than the screen plus `distance`.
-export function ScrollMarquee({ children, distance = 400, reverse = false, smooth = true, className = "" }: ScrollMarqueeProps) {
+export function ScrollMarquee({
+  children,
+  distance = 400,
+  reverse = false,
+  smooth = true,
+  className = "",
+}: ScrollMarqueeProps) {
   const { ref, value: x } = useScrollLinked<HTMLDivElement>({
     from: reverse ? -distance : 0,
     to: reverse ? 0 : -distance,
