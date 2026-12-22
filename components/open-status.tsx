@@ -1,19 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { openStatus } from "@/lib/hours";
+import { useSalonStatus } from "@/lib/salon-clock";
 
 // "Open now · until 6 PM", worked out in the visitor's browser so a cached page never goes stale.
 // Renders nothing until then, so the server and first client render match.
 export function OpenStatus({ className = "" }: { className?: string }) {
-  const [status, setStatus] = useState<ReturnType<typeof openStatus>>(null);
-
-  useEffect(() => {
-    const update = () => setStatus(openStatus(new Date()));
-    update();
-    const timer = setInterval(update, 60_000);
-    return () => clearInterval(timer);
-  }, []);
+  const status = useSalonStatus();
 
   if (!status) return null;
 

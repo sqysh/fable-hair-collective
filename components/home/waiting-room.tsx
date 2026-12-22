@@ -232,7 +232,7 @@ const sparkle = (x: number, y: number) =>
 
 // Black oval coffee table with a cane shelf underneath, a glass bowl of mints and a wood box on
 // top. Tap the bowl and a few mints jump out, spin, and drop back in with a sparkle.
-function CoffeeTable({ className = "" }: { className?: string }) {
+export function CoffeeTable({ className = "" }: { className?: string }) {
   const mints = useBlip(1400);
   return (
     <svg viewBox="0 0 200 80" className={`overflow-visible ${className}`}>

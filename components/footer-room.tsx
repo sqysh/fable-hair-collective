@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { useBlip } from "@/components/home/storefront";
+import { useNightLook } from "@/lib/salon-clock";
 
 // Bubbles that rise out of the basin when the tap runs: sideways drift and a stagger
 const BUBBLES = [
@@ -52,6 +53,8 @@ export function FooterRoom({ className = "" }: { className?: string }) {
   const fridge = useBlip(1800);
   const microwave = useBlip(2200);
   const door = useBlip(1600);
+  // After sunset (with the site's dark colors) the room dims and the ceiling lights come on
+  const night = useNightLook();
 
   return (
     <div aria-hidden className={`relative overflow-hidden ${className}`}>
@@ -64,6 +67,12 @@ export function FooterRoom({ className = "" }: { className?: string }) {
           <radialGradient id="footer-room-light" cx="0.3" cy="0" r="0.9">
             <stop offset="0" stopColor="#6d7a44" />
             <stop offset="1" stopColor="#4f5a2e" />
+          </radialGradient>
+          {/* A pool of warm light thrown down the wall by each ceiling light */}
+          <radialGradient id="footer-room-pool" cx="0.5" cy="0" r="0.75">
+            <stop offset="0" stopColor="#ffe7b0" stopOpacity="0.55" />
+            <stop offset="0.55" stopColor="#ffe7b0" stopOpacity="0.14" />
+            <stop offset="1" stopColor="#ffe7b0" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -412,6 +421,37 @@ export function FooterRoom({ className = "" }: { className?: string }) {
         {/* The two wash stations along the moss wall */}
         <WashStation x={736} />
         <WashStation x={1096} />
+
+        {/* Night: the room dims, then the two ceiling lights throw warm pools down the moss wall.
+            None of it takes taps, so everything underneath still works */}
+        <g
+          pointerEvents="none"
+          opacity={night ? 1 : 0}
+          className="transition-opacity duration-1000 motion-reduce:transition-none"
+        >
+          <rect width="1600" height="262" fill="#0b0f14" opacity="0.42" />
+          <rect y="262" width="1600" height="38" fill="#0b0f14" opacity="0.3" />
+          {[880, 1240].map((cx) => (
+            <g key={cx}>
+              <ellipse
+                cx={cx}
+                cy="0"
+                rx="190"
+                ry="270"
+                fill="url(#footer-room-pool)"
+              />
+              <ellipse cx={cx} cy="6" rx="22" ry="6" fill="#fff4d6" />
+              <ellipse
+                cx={cx}
+                cy="8"
+                rx="40"
+                ry="12"
+                fill="#ffe7b0"
+                opacity="0.5"
+              />
+            </g>
+          ))}
+        </g>
       </svg>
     </div>
   );
@@ -421,6 +461,8 @@ export function FooterRoom({ className = "" }: { className?: string }) {
 // moved to its place on the wall
 function BlindWindow({ x }: { x: number }) {
   const [up, setUp] = useState(false);
+  // Evening sky through the glass after sunset
+  const night = useNightLook();
 
   return (
     <g
@@ -429,8 +471,22 @@ function BlindWindow({ x }: { x: number }) {
       className="cursor-pointer"
     >
       <rect x="500" y="46" width="100" height="164" fill="#f6f3ec" />
-      <rect x="510" y="56" width="80" height="144" fill="#e3ebe8" />
-      <rect x="510" y="150" width="80" height="50" fill="#cfdcd6" />
+      <rect
+        x="510"
+        y="56"
+        width="80"
+        height="144"
+        fill={night ? "#1d2a3a" : "#e3ebe8"}
+        className="transition-[fill] duration-1000"
+      />
+      <rect
+        x="510"
+        y="150"
+        width="80"
+        height="50"
+        fill={night ? "#16212e" : "#cfdcd6"}
+        className="transition-[fill] duration-1000"
+      />
       <rect
         x="510"
         y="56"

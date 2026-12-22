@@ -13,6 +13,7 @@ import {
 } from "react";
 import { hoursSummary } from "@/lib/hours";
 import { lessMotion, useLessMotion } from "@/lib/motion";
+import { useSalonStatus } from "@/lib/salon-clock";
 
 // Height of the ground (street, curb, brick) under the storefront wall, in px
 export const SIDEWALK_HEIGHT = 88;
@@ -201,8 +202,11 @@ export function useBlip(ms: number) {
 }
 
 export function ShopWindow() {
-  // A tap brings the track lights up for a moment and sets the plants rustling
+  // A tap brings the track lights up for a moment and sets the plants rustling. While the salon is
+  // closed the lights are off and the shop is dark; a tap still flicks them on for a moment
   const lights = useBlip(1400);
+  const status = useSalonStatus();
+  const dark = status !== null && !status.open && !lights.on;
   return (
     <div
       aria-hidden
@@ -213,7 +217,7 @@ export function ShopWindow() {
         <div className="absolute inset-x-0 top-[17%] h-2 bg-[#d4d5ce] shadow-[0_1px_0_#b9bab1]" />
         {/* Track lighting along the ceiling, each spot throwing a soft cone of warm light */}
         <div
-          className={`absolute inset-x-[8%] top-[22%] transition-opacity duration-500 ${lights.on ? "opacity-100" : "opacity-70"}`}
+          className={`absolute inset-x-[8%] top-[22%] transition-opacity duration-500 ${lights.on ? "opacity-100" : dark ? "opacity-0" : "opacity-70"}`}
         >
           <div className="h-0.75 rounded-full bg-[#d8d4c8]" />
           <div className="flex justify-around">
@@ -242,6 +246,10 @@ export function ShopWindow() {
         >
           <Monstera id="window-monstera" className="h-full w-full opacity-90" />
         </span>
+        {/* The shop after hours: the room goes dark behind the glass */}
+        <div
+          className={`pointer-events-none absolute inset-0 bg-[#0b0e0c] transition-opacity duration-700 ${dark ? "opacity-55" : "opacity-0"}`}
+        />
         {/* Reflections of the street on the glass */}
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.09)_30%,rgba(255,255,255,0.09)_44%,transparent_44%,transparent_58%,rgba(255,255,255,0.05)_58%,rgba(255,255,255,0.05)_64%,transparent_64%)]" />
         {/* The whole pane takes the tap */}
@@ -1002,9 +1010,16 @@ function ArchedEntry({
 
 // To the left: the rest of the blue-purple building. Its wide arched entry with lighter trim,
 // a tall six-over-six window, a red brick foundation, and the black street lamp out front.
-export function NeighborLeft({ className = "" }: { className?: string }) {
-  // Tap the street lamp to switch it on and off
-  const [lampOn, setLampOn] = useState(true);
+export function NeighborLeft({
+  className = "",
+  lampOn,
+  onLampTap,
+}: {
+  className?: string;
+  // The hero owns the lamp, so its light (drawn outside this faded building) stays in step
+  lampOn: boolean;
+  onLampTap: () => void;
+}) {
   return (
     <svg
       aria-hidden
@@ -1062,7 +1077,7 @@ export function NeighborLeft({ className = "" }: { className?: string }) {
         recess="#4e4a41"
       />
       {/* Black Portsmouth street lamp on the sidewalk; a tap switches it on and off */}
-      <g onClick={() => setLampOn((on) => !on)} className="cursor-pointer">
+      <g onClick={onLampTap} className="cursor-pointer">
         {lampOn && (
           <ellipse cx="321.5" cy="43" rx="46" ry="46" fill="url(#lamp-glow)" />
         )}
@@ -1655,7 +1670,18 @@ const CHALK_MESSAGES = [
 // The sandwich board out on the sidewalk; a tap rubs out the chalk and writes the next message
 export function ChalkSign() {
   const [index, setIndex] = useState(0);
-  const message = CHALK_MESSAGES[index % CHALK_MESSAGES.length];
+  // While the salon is closed, the board says when they're back, until it's tapped
+  const status = useSalonStatus();
+  const back =
+    status && !status.open && /opens (\w+) at (.+)$/i.exec(status.label);
+  const message =
+    back && index === 0
+      ? {
+          text: `back\n${back[1].toLowerCase()}\n${back[2]}`,
+          heart: true,
+          small: true,
+        }
+      : CHALK_MESSAGES[index % CHALK_MESSAGES.length];
   return (
     <div aria-hidden className="pointer-events-auto flex flex-col items-center">
       <div
@@ -1664,7 +1690,7 @@ export function ChalkSign() {
       >
         <p
           key={index}
-          className={`font-hand text-3xl leading-[1.05] whitespace-pre-line text-[#f4f3ec] ${index ? "animate-chalk" : ""}`}
+          className={`font-hand leading-[1.05] whitespace-pre-line text-[#f4f3ec] ${"small" in message ? "text-2xl" : "text-3xl"} ${index ? "animate-chalk" : ""}`}
         >
           {message.text}
           {message.heart && (

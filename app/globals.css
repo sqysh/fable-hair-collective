@@ -25,6 +25,18 @@
 
 /* Motion follows both the device's "reduce motion" setting and the footer's "Pause animations"
    switch, which sets data-motion="paused" on <html> (lib/motion.ts) */
+/* Tailwind's dark: follows the same data-theme, falling back to the device setting */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+  &:where(:root[data-theme="dark"] *) {
+    @slot;
+  }
+}
+
 @custom-variant motion-safe {
   @media (prefers-reduced-motion: no-preference) {
     &:where(html:not([data-motion="paused"]) *) {
@@ -41,10 +53,12 @@
   }
 }
 
-/* Fable palette, taken from the salon itself: moss-olive walls, white trim, black-and-white botanical logo */
+/* Fable palette, taken from the salon itself: moss-olive walls, white trim, black-and-white botanical logo.
+   Light by day and dark by night on Portsmouth time: a script in <head> (lib/daylight-script.ts)
+   sets data-theme on <html> before the page paints, and the header switch can pin either. Without
+   it (no JavaScript) the device's own setting decides */
 :root {
-  /* Native controls (inputs, scrollbars) follow the OS light/dark setting too */
-  color-scheme: light dark;
+  color-scheme: light;
   --background: #f2f3ee;
   --surface: #fafaf7;
   --foreground: #1b1c16;
@@ -61,7 +75,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --background: #11130f;
     --surface: #191b16;
     --foreground: #ebece4;
@@ -76,6 +91,21 @@
     --wood: #5a4230;
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #11130f;
+  --surface: #191b16;
+  --foreground: #ebece4;
+  --muted: #9b9d90;
+  --border: #2b2e26;
+  --accent: #adb47e;
+  --accent-contrast: #11130f;
+  --wall: #2e331f;
+  --on-wall: #ebece4;
+  --wall-muted: #c3c6b2;
+  --trim: #c9ccb8;
+  --wood: #5a4230;
+}
 
 /* Admin dashboard keeps its own "quiet luxury" look: neutral grays with a cobalt accent */
 .theme-dashboard {
@@ -89,7 +119,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .theme-dashboard {
+  :root:not([data-theme]) .theme-dashboard {
     --background: #0e0e0e;
     --surface: #161616;
     --foreground: #f2f2f2;
@@ -98,6 +128,15 @@
     --accent: #7aa2ff;
     --accent-contrast: #0e0e0e;
   }
+}
+:root[data-theme="dark"] .theme-dashboard {
+  --background: #0e0e0e;
+  --surface: #161616;
+  --foreground: #f2f2f2;
+  --muted: #9a9a9a;
+  --border: #2a2a2a;
+  --accent: #7aa2ff;
+  --accent-contrast: #0e0e0e;
 }
 
 @theme inline {
@@ -629,6 +668,34 @@ body {
     --scene-k: 0.38;
   }
 }
+/* Day and night cross-fade when the colors change (lib/daylight-script) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+}
+
+/* The hero follows the evening in Portsmouth: --dusk (lib/daylight-script) runs from 0 with the
+   sun 6° up to 1 once it's dark. The sky over the wall deepens to blue with a warm glow low by the
+   street, and the storefront dims a little. At night the dark colors already do most of it */
+.front-door .dusk-sky {
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 36, 68, 0.6),
+    rgba(60, 52, 70, 0.25) 55%,
+    rgba(255, 150, 90, 0.28)
+  );
+  opacity: calc(var(--dusk, 0) * 0.75);
+  transition: opacity 60s linear;
+}
+:root[data-theme="dark"] .front-door .dusk-sky {
+  opacity: calc(var(--dusk, 0) * 0.4);
+}
+.front-door .door-scene {
+  filter: brightness(calc(1 - var(--dusk, 0) * 0.18))
+    saturate(calc(1 - var(--dusk, 0) * 0.12));
+}
+
 .front-door .door-leaf {
   transform-origin: right center;
   transition:

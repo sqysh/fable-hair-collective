@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookLink } from "@/components/book-link";
 import { LinkBody } from "@/components/link-body";
 import {
@@ -24,6 +24,7 @@ import { OpenStatus } from "@/components/open-status";
 import { fitStreet } from "@/lib/fit-street";
 import { site } from "@/lib/site";
 import { useLessMotion } from "@/lib/motion";
+import { useNightLook } from "@/lib/salon-clock";
 
 // How long the door swing and the walk through the doorway take, so focus moves once you're inside
 const ENTER_MS = 950;
@@ -34,6 +35,10 @@ const ENTER_MS = 950;
 // so the door works the moment the page appears, before any JavaScript loads.
 export function FrontDoor() {
   const reduceMotion = useLessMotion();
+  // The street lamp is lit after sunset (with the site's dark colors); a tap switches it
+  const night = useNightLook();
+  const [lampFlipped, setLampFlipped] = useState(false);
+  const lampOn = night !== lampFlipped;
   const hero = useRef<HTMLElement>(null);
   const toggleHolder = useRef<HTMLSpanElement>(null);
   const insideHeading = useRef<HTMLHeadingElement>(null);
@@ -170,6 +175,11 @@ export function FrontDoor() {
           data-fit-top
           className="border-trim/40 shortest:bottom-14! absolute inset-x-6 top-6 border"
         />
+        {/* The evening sky deepening over the wall (see .dusk-sky in globals.css) */}
+        <div
+          aria-hidden
+          className="dusk-sky pointer-events-none absolute inset-0"
+        />
         <Sidewalk />
 
         <div
@@ -240,7 +250,19 @@ export function FrontDoor() {
                 aria-hidden
                 className="pointer-events-auto absolute right-full bottom-0 -z-10 opacity-30"
               >
-                <NeighborLeft />
+                <NeighborLeft
+                  lampOn={lampOn}
+                  onLampTap={() => setLampFlipped((f) => !f)}
+                />
+              </div>
+              {/* The lamp's light, drawn over the faded building at full strength so it reads
+                  at night: the glow and the lit glass, placed where the lantern sits */}
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute right-full bottom-0 -z-10 h-126 w-130.75 transition-opacity duration-700 sm:h-155 sm:w-160.75 md:h-174 md:w-180.5 ${lampOn ? "opacity-100" : "opacity-0"}`}
+              >
+                <div className="absolute top-[11.7%] left-[57.4%] aspect-square w-[46%] -translate-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,227,166,0.5),rgba(255,227,166,0.12)_40%,transparent_65%)]" />
+                <div className="absolute top-[7.4%] left-[55.4%] h-[8.5%] w-[4.1%] bg-[#ffe3a6] [clip-path:polygon(17%_0,83%_0,100%_100%,0_100%)]" />
               </div>
               <div
                 style={{ bottom: -40 }}
@@ -337,6 +359,11 @@ export function FrontDoor() {
                 <NeighborRight />
               </div>
               <BrickPillar className="h-126 sm:h-155 md:h-174" />
+              {/* After dark, a soft warm glow around the hanging sign */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute top-0 left-full -z-10 hidden size-64 -translate-x-10 rounded-full bg-[radial-gradient(circle,rgba(255,226,160,0.22),transparent_65%)] dark:block"
+              />
               <div
                 data-fit="sign"
                 className="pointer-events-auto absolute top-14 left-full origin-top-left max-sm:scale-75"
