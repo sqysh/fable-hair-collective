@@ -454,7 +454,7 @@ export function TownMap({
             target="_blank"
             rel="noopener noreferrer"
             // Starts with the card's own words, so voice control users can say what they see
-            aria-label="Fable, 92 Pleasant St: directions"
+            aria-label="Fable 92 Pleasant St, directions"
             className="group outline-none"
           >
             <circle
@@ -497,25 +497,27 @@ export function TownMap({
                 // A clear outline when the link has keyboard focus
                 className="group-focus-visible:stroke-[#3f4a1f] group-focus-visible:stroke-3"
               />
-              <text
-                x="498"
-                y="370"
-                fill="#1b1c16"
-                fontSize="25"
-                fontStyle="italic"
-                fontFamily="var(--font-bodoni), serif"
-              >
-                Fable
-              </text>
-              <text
-                x="498"
-                y="390"
-                fill="#6a6656"
-                fontSize="13"
-                fontWeight="600"
-                letterSpacing="1.2"
-              >
-                92 PLEASANT ST
+              {/* One text with a space between the lines, so it reads as "Fable 92 Pleasant St"
+                  and matches the link's name */}
+              <text x="498" y="370">
+                <tspan
+                  fill="#1b1c16"
+                  fontSize="25"
+                  fontStyle="italic"
+                  fontFamily="var(--font-bodoni), serif"
+                >
+                  Fable
+                </tspan>{" "}
+                <tspan
+                  x="498"
+                  y="390"
+                  fill="#6a6656"
+                  fontSize="13"
+                  fontWeight="600"
+                  letterSpacing="1.2"
+                >
+                  92 PLEASANT ST
+                </tspan>
               </text>
             </g>
           </a>
