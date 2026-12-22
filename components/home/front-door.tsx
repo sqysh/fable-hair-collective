@@ -100,9 +100,11 @@ export function FrontDoor() {
         {/* The room itself; the content over it lets taps through to the furniture */}
         <WaitingRoom />
         {/* Stacked and centered; on short wide screens the text and buttons stack on the left,
-            centered top to bottom, with the stations standing on the floor to the right */}
-        <div className="short:grid short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[1fr_repeat(5,auto)_minmax(6rem,1fr)] shorter:grid-rows-[1fr_repeat(5,auto)_minmax(5rem,1fr)]! shorter:gap-y-2! shorter:pb-6! tight:gap-2 tight:pb-6 short:justify-items-start short:gap-x-12 short:gap-y-3 short:px-[6vw] short:pb-12! short:text-left pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
-          <p className="text-wall-muted short:row-start-2 shorter:hidden! text-xs font-semibold tracking-[0.24em] uppercase">
+            centered top to bottom, with the stations standing on the floor to the right. On
+            laptop heights it drops the eyebrow and tagline and draws the stations a little
+            smaller, so the room fits the screen-height hero */}
+        <div className="short:grid short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[1fr_repeat(5,auto)_minmax(6rem,1fr)] shorter:grid-rows-[1fr_repeat(5,auto)_minmax(5rem,1fr)]! shorter:gap-y-2! shorter:pb-6! tight:gap-2 tight:pb-6 low:gap-4 low:pb-8 short:justify-items-start short:gap-x-12 short:gap-y-3 short:px-[6vw] short:pb-12! short:text-left pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
+          <p className="text-wall-muted short:row-start-2 shorter:hidden! low:hidden text-xs font-semibold tracking-[0.24em] uppercase">
             You&apos;re inside · {site.business.address?.street}
           </p>
           <h2
@@ -112,10 +114,10 @@ export function FrontDoor() {
           >
             Welcome <span className="italic">in.</span>
           </h2>
-          <p className="text-wall-muted short:row-start-4 short:max-w-xs tight:hidden shorter:hidden! max-w-md text-lg">
+          <p className="text-wall-muted short:row-start-4 short:max-w-xs tight:hidden shorter:hidden! low:hidden max-w-md text-lg">
             Pick a chair. Haircuts, color and curls, no fuss.
           </p>
-          <ul className="short:col-start-2 short:row-span-full short:mt-0! short:self-end mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
+          <ul className="short:col-start-2 short:row-span-full short:mt-0! short:self-end low:mt-0 low:zoom-[0.85] mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
             {site.stylists.map((stylist, i) => (
               <li key={stylist.name}>
                 <StylistMirror stylist={stylist} shelf={i} />
@@ -157,7 +159,7 @@ export function FrontDoor() {
         />
         <Sidewalk />
 
-        <div className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 z-10 flex flex-col items-center gap-2 px-6 text-center md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left">
+        <div className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 z-10 flex flex-col items-center gap-2 px-6 text-center sm:top-8 md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left">
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
           </h1>
@@ -181,7 +183,7 @@ export function FrontDoor() {
             Haircuts, color and curls. Walk-ins welcome.
           </p>
         </div>
-        <div className="short:hidden! pointer-events-none absolute top-[max(2.5rem,4%)] right-[6vw] hidden flex-col items-end gap-2 text-right md:flex">
+        <div className="short:hidden! pointer-events-none absolute top-[max(2.5rem,4%)] right-[6vw] z-10 hidden flex-col items-end gap-2 text-right md:flex">
           <OpenStatus className="text-on-wall text-sm font-medium" />
           <p className="text-wall-muted max-w-64 text-lg">
             Haircuts, color and curls. Walk-ins welcome.
@@ -197,7 +199,7 @@ export function FrontDoor() {
           style={{ bottom: SIDEWALK_HEIGHT }}
           className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! shortest:scale-25! pointer-events-none absolute inset-x-0 isolate flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
-          <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
+          <div className="flex min-w-0 flex-1 items-end justify-end gap-10">
             {/* The neighbor on the left butts up against the shop window, and the hydrant stands
                 on its stretch of sidewalk, as on Pleasant Street. Both are drawn with the
                 storefront, so they shrink with it on smaller screens and show wherever there's

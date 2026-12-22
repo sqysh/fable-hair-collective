@@ -839,7 +839,8 @@ export function BladeSign() {
 }
 
 // A glimpse of the buildings either side, in muted earth tones and fading out toward the edges of
-// the screen, so Fable's white door is the only one that reads as a door. No signs: they're the
+// the screen, so Fable's white door is the only one that reads as a door. Drawn 15% smaller on
+// phones, like the storefront's door and window, so their doors match Fable's. No signs: they're the
 // neighbors.
 // Each fades sideways toward the screen edge and upward, so neither has a hard edge
 const FADE_UP = "linear-gradient(to bottom, transparent, black 18%)";
@@ -997,7 +998,7 @@ export function NeighborLeft({ className = "" }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 -20 560 540"
-      className={`h-182.25 w-189 ${className}`}
+      className={`h-155 w-160.75 sm:h-182.25 sm:w-189 ${className}`}
       style={FADE_LEFT}
     >
       <Clapboard
@@ -1094,7 +1095,7 @@ export function NeighborRight({ className = "" }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 -20 560 540"
-      className={`h-182.25 w-189 ${className}`}
+      className={`h-155 w-160.75 sm:h-182.25 sm:w-189 ${className}`}
       style={FADE_RIGHT}
     >
       <rect x="0" y="0" width="236" height="520" fill="#5a5748" />
