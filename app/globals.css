@@ -219,6 +219,62 @@
     }
   }
 
+  /* The wash room in the footer: bubbles rising out of the basin, and the pouf squishing */
+  --animate-bubble-rise: bubble-rise 1.6s ease-out both;
+  --animate-pouf-squish: pouf-squish 0.6s ease-out;
+
+  @keyframes bubble-rise {
+    from {
+      opacity: 0;
+      translate: 0 0;
+      scale: 0.4;
+    }
+    20% {
+      opacity: 0.9;
+    }
+    to {
+      opacity: 0;
+      translate: var(--dx) -46px;
+      scale: 1.1;
+    }
+  }
+
+  @keyframes pouf-squish {
+    30% {
+      scale: 1.06 0.86;
+    }
+    60% {
+      scale: 0.97 1.04;
+    }
+  }
+
+  /* A towel basket in the footer room rocking on its hook when it's tapped */
+  --animate-basket-wiggle: basket-wiggle 0.7s ease-out;
+
+  @keyframes basket-wiggle {
+    25% {
+      rotate: 6deg;
+    }
+    55% {
+      rotate: -4deg;
+    }
+    80% {
+      rotate: 1.5deg;
+    }
+  }
+
+  /* A glint of light sweeping across the footer room's floor mirror */
+  --animate-mirror-glint: mirror-glint 0.9s ease-in-out;
+
+  @keyframes mirror-glint {
+    from {
+      translate: -40px 0;
+    }
+    to {
+      translate: 90px 0;
+    }
+  }
+
   /* Watering the fig: the can swings in over the pot, tips to pour while drops fall, and leaves */
   --animate-can-pour: can-pour 1.8s ease-in-out both;
   --animate-pour-drop: pour-drop 0.45s ease-in infinite;
