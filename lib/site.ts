@@ -42,5 +42,29 @@ export const site = {
       | undefined,
     instagram: "https://www.instagram.com/fablehaircollective/" as
       string | undefined,
+    // From the salon's Google Business Profile. Days: 0 = Sunday; times are local (America/New_York), 24h
+    hours: [{ days: [2, 3, 4, 5, 6], opens: "10:00", closes: "18:00" }] as {
+      days: number[];
+      opens: string;
+      closes: string;
+    }[],
+  },
+  // From the salon's Instagram; to be confirmed with the salon, then moved to the Stylist table.
+  // Portraits are square files in /public/stylists, cropped from their own Instagram photos
+  stylists: [
+    { name: "Kristin Beaton", photo: "/stylists/kristin.jpg" },
+    { name: "Jenica Hale", photo: "/stylists/jenica.jpg" },
+  ] as { name: string; photo?: string }[],
+  home: {
+    // A short, silent loop of the salon for the room behind the front door (a file in /public)
+    salonVideo: undefined as string | undefined,
+    // Extra home sections, built but off until there's content to earn them
+    extras: { contents: false, marquee: false, everyoneBand: false },
   },
 };
+
+// "+1-603-205-9407" → "(603) 205-9407"
+export function formatPhone(telephone: string) {
+  const digits = telephone.replace(/\D/g, "").slice(-10);
+  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+}

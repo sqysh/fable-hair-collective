@@ -1,8 +1,9 @@
+import { openingHoursSpecification } from "@/lib/hours";
 import { site } from "@/lib/site";
 
 // schema.org HairSalon for Google's local results. Only confirmed details are included.
 export function hairSalonJsonLd() {
-  const { telephone, email, address, instagram } = site.business;
+  const { telephone, email, address, instagram, hours } = site.business;
 
   const data = {
     "@context": "https://schema.org",
@@ -22,6 +23,9 @@ export function hairSalonJsonLd() {
         postalCode: address.postalCode,
         addressCountry: address.country,
       },
+    }),
+    ...(hours.length > 0 && {
+      openingHoursSpecification: openingHoursSpecification(hours),
     }),
     ...(instagram && { sameAs: [instagram] }),
   };

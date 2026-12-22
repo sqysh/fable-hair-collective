@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { LinkBody } from "@/components/link-body";
 import { Container } from "@/components/ui/container";
-import { site } from "@/lib/site";
+import { formatPhone, site } from "@/lib/site";
 
 async function CurrentYear() {
   "use cache";
@@ -66,10 +66,4 @@ export function SiteFooter() {
       </Container>
     </footer>
   );
-}
-
-// "+1-603-205-9407" → "(603) 205-9407"
-function formatPhone(telephone: string) {
-  const digits = telephone.replace(/\D/g, "").slice(-10);
-  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
