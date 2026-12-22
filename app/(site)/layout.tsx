@@ -1,6 +1,7 @@
 import { Bodoni_Moda, Caveat, Marcellus } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SqyshWidget } from "@/components/sqysh/sqysh-widget";
 import { hairSalonJsonLd } from "@/lib/structured-data";
 
 const marcellus = Marcellus({
@@ -35,6 +36,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       {/* Full width so sections can bleed edge to edge; each one sets its own width with <Container> */}
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <SqyshWidget />
     </div>
   );
 }

@@ -218,3 +218,19 @@ model Log {
   @@index([level, createdAt])
   @@index([createdAt])
 }
+
+// ─── Sqysh widget ─────────────────────────────────────────────
+
+// One click in the Sqysh widget on the public site: which choice, on which page, from what kind
+// of device, grouped by a per-tab visit id
+model SqyshWidgetEvent {
+  id        String   @id @default(cuid())
+  action    String
+  detail    String?
+  page      String
+  device    String
+  sessionId String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
