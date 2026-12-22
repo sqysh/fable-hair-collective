@@ -1,0 +1,279 @@
+"use client";
+
+import { useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { BookLink } from "@/components/book-link";
+import { LinkBody } from "@/components/link-body";
+import {
+  BladeSign,
+  BrickPillar,
+  ChalkSign,
+  Handrail,
+  Hydrant,
+  InteriorView,
+  NeighborLeft,
+  NeighborRight,
+  ShopWindow,
+  Sidewalk,
+  SIDEWALK_HEIGHT,
+  Steps,
+} from "@/components/home/storefront";
+import { StylistMirror } from "@/components/home/stylist-mirror";
+import { WaitingRoom } from "@/components/home/waiting-room";
+import { OpenStatus } from "@/components/open-status";
+import { site } from "@/lib/site";
+
+// How long the door swing and the walk through the doorway take, so focus moves once you're inside
+const ENTER_MS = 1600;
+
+// The home page opens on the salon's front door. Opening it swings the door into the shop on its right hinge,
+// walks the view through the doorway and lands in the green room, where the salon video plays.
+// Open or closed lives in a hidden checkbox and the motion is CSS (.front-door in globals.css),
+// so the door works the moment the page appears, before any JavaScript loads.
+export function FrontDoor() {
+  const reduceMotion = useReducedMotion();
+  const toggleHolder = useRef<HTMLSpanElement>(null);
+  const insideHeading = useRef<HTMLHeadingElement>(null);
+
+  const doorToggle = () =>
+    toggleHolder.current?.querySelector<HTMLInputElement>("input");
+
+  // Keyboard and screen reader users land inside once the walk-in finishes
+  useEffect(() => {
+    const toggle = doorToggle();
+    if (!toggle) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const onChange = () => {
+      clearTimeout(timer);
+      if (!toggle.checked) return;
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches
+        ? 300
+        : ENTER_MS;
+      timer = setTimeout(() => insideHeading.current?.focus(), delay);
+    };
+    toggle.addEventListener("change", onChange);
+    return () => {
+      toggle.removeEventListener("change", onChange);
+      clearTimeout(timer);
+    };
+  }, []);
+
+  function stepOutside() {
+    const toggle = doorToggle();
+    if (!toggle) return;
+    toggle.checked = false;
+    toggle.focus();
+  }
+
+  return (
+    <section
+      aria-label="Welcome"
+      className="front-door bg-wall text-on-wall relative h-175 overflow-hidden sm:h-225"
+    >
+      {/* Rendered as raw HTML so React never resets it while taking over the page,
+          which would undo a click made before the scripts finished loading */}
+      <span
+        ref={toggleHolder}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{
+          __html:
+            '<input id="front-door" type="checkbox" aria-label="Open the door and step inside" class="door-toggle sr-only">',
+        }}
+      />
+
+      {/* Inside: the green room */}
+      <div className="door-inside absolute inset-0">
+        {site.home.salonVideo && (
+          <video
+            src={site.home.salonVideo}
+            autoPlay={!reduceMotion}
+            muted
+            loop
+            playsInline
+            aria-hidden
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <div aria-hidden className="bg-wall/55 absolute inset-0" />
+        {/* The room itself; the content over it lets taps through to the furniture */}
+        <WaitingRoom />
+        <div className="pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
+          <p className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
+            You&apos;re inside · {site.business.address?.street}
+          </p>
+          <h2
+            ref={insideHeading}
+            tabIndex={-1}
+            className="font-editorial text-5xl leading-[0.9] tracking-tight outline-none sm:text-7xl"
+          >
+            Welcome <span className="italic">in.</span>
+          </h2>
+          <p className="text-wall-muted max-w-md text-lg">
+            Pick a chair. Haircuts, color and curls, no fuss.
+          </p>
+          <ul className="mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
+            {site.stylists.map((stylist, i) => (
+              <li key={stylist.name}>
+                <StylistMirror stylist={stylist} shelf={i} />
+              </li>
+            ))}
+          </ul>
+          <BookLink className="bg-on-wall text-wall mt-2 inline-flex min-h-13 items-center px-7 text-xs font-semibold tracking-[0.24em] uppercase hover:opacity-90">
+            Book any chair
+          </BookLink>
+          <div className="text-wall-muted flex flex-wrap items-center justify-center gap-x-6 text-sm">
+            <button
+              type="button"
+              onClick={stepOutside}
+              className="min-h-11 cursor-pointer underline underline-offset-4 hover:opacity-80"
+            >
+              Step back outside
+            </button>
+            <Link
+              href="/play"
+              className="inline-flex min-h-11 items-center hover:opacity-80"
+            >
+              <LinkBody>
+                Run the salon{" "}
+                <span className="ml-1 bg-[#e0b452] px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#1b1c16] uppercase">
+                  Soon
+                </span>
+              </LinkBody>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Outside: the storefront on Pleasant Street, drawn from the salon's own photo */}
+      <div className="door-facade bg-wall absolute inset-0">
+        <div
+          aria-hidden
+          style={{ bottom: SIDEWALK_HEIGHT + 12 }}
+          className="border-trim/40 absolute inset-x-6 top-6 border"
+        />
+        <Sidewalk />
+
+        {/* The neighbors either side, fading out toward the edges */}
+        <div
+          style={{ bottom: SIDEWALK_HEIGHT, right: "calc(50% + 515px)" }}
+          className="absolute hidden opacity-55 lg:block"
+        >
+          <NeighborLeft />
+        </div>
+        <div
+          style={{ bottom: SIDEWALK_HEIGHT, left: "calc(50% + 187px)" }}
+          className="absolute hidden opacity-55 lg:block"
+        >
+          <NeighborRight />
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center sm:top-6 md:top-[4%] md:left-[6vw] md:items-start md:text-left">
+          <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
+            {site.name}
+          </h1>
+          <p className="font-editorial text-6xl leading-[0.95] md:text-7xl">
+            Come <span className="italic">in.</span>
+          </p>
+          <p aria-hidden className="font-hand mt-1 text-3xl">
+            tap the door <span className="md:hidden">↓</span>
+            <span className="hidden md:inline">↘</span>
+          </p>
+          <OpenStatus className="text-on-wall text-sm font-medium md:hidden" />
+        </div>
+        <div className="pointer-events-none absolute top-[4%] right-[6vw] hidden flex-col items-end gap-2 text-right md:flex">
+          <OpenStatus className="text-on-wall text-sm font-medium" />
+          <p className="text-wall-muted max-w-64 text-lg">
+            Haircuts, color and curls. Walk-ins welcome.
+          </p>
+        </div>
+
+        {/* Window | door | brick pillar, with the door dead center so the walk-in zooms through it.
+            On phones the scene is drawn a fifth smaller (widened first, so it still spans the
+            screen) and cropped like a camera: the edge of the window, the door, the pillar and sign */}
+        <div
+          style={{ bottom: SIDEWALK_HEIGHT }}
+          className="pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
+        >
+          <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
+            <div style={{ marginBottom: -40 }} className="hidden lg:block">
+              <Hydrant />
+            </div>
+            <ShopWindow />
+          </div>
+
+          <div className="pointer-events-auto relative flex shrink-0 flex-col items-center">
+            {/* Clicking anywhere on the entry ticks the checkbox. Hovering warms it and the handle,
+                as if light is spilling round the door; nothing moves until it opens */}
+            <label
+              htmlFor="front-door"
+              aria-hidden
+              className="door-frame group bg-trim relative h-112.5 w-47.5 cursor-pointer shadow-[inset_0_0_0_6px_#e2e1d8] transition-shadow duration-500 hover:shadow-[inset_0_0_0_6px_#e2e1d8,0_0_48px_6px_rgba(241,230,204,0.35)] sm:h-132.5 sm:w-57.5"
+            >
+              {/* Transom window */}
+              <span className="absolute inset-x-[9%] top-[3%] h-[16%] bg-[#2e3430] shadow-[inset_0_0_0_6px_#f4f3ec,inset_0_0_0_7px_#cfcec5]">
+                <span className="absolute inset-y-[22%] left-[14%] w-[22%] -skew-x-12 bg-white/8" />
+              </span>
+              {/* The shop through the doorway; perspective lets the door swing into it */}
+              <span className="absolute inset-x-[9%] top-[21.5%] bottom-0 overflow-hidden perspective-[900px] perspective-origin-[64%_50%]">
+                <InteriorView className="h-full w-full" />
+                <span className="door-leaf absolute inset-0 bg-[#f7f6f0] shadow-[inset_0_0_0_2px_#d8d7ce]">
+                  {/* "92" in silver numerals on the raised top panel */}
+                  <span className="absolute inset-x-[12%] top-[3%] flex h-[8%] items-center justify-center shadow-[inset_0_0_0_2px_#d8d7ce,inset_0_0_0_5px_#efeee7]">
+                    <span className="text-lg leading-none font-medium tracking-[0.08em] text-[#b9bec3] [text-shadow:0_1px_0_#7d8287] sm:text-xl">
+                      {site.business.address?.street.split(" ")[0]}
+                    </span>
+                  </span>
+                  {/* The glass, with the Fable decal */}
+                  <span className="absolute inset-x-[12%] top-[14%] flex h-[35%] flex-col items-center justify-center gap-0.5 bg-[#2e3430] shadow-[inset_0_0_0_3px_#e2e1d8]">
+                    <span className="absolute inset-y-[10%] left-[10%] w-[18%] -skew-x-12 bg-white/6" />
+                    <span className="font-editorial relative text-3xl leading-none text-[#f4f3ec] italic sm:text-4xl">
+                      {site.shortName}
+                    </span>
+                    <span className="relative h-px w-[64%] bg-[#f4f3ec]/70" />
+                    <span className="font-editorial relative text-[10px] text-[#f4f3ec]/90 sm:text-xs">
+                      Hair Collective
+                    </span>
+                  </span>
+                  {/* Three wide raised panels below the glass */}
+                  {["top-[55%]", "top-[68%]", "top-[81%]"].map((top) => (
+                    <span
+                      key={top}
+                      className={`absolute inset-x-[12%] h-[10%] shadow-[inset_0_0_0_2px_#d8d7ce,inset_0_0_0_5px_#efeee7] ${top}`}
+                    />
+                  ))}
+                  {/* Brass deadbolt beside the lower glass, and the round brass knob just below the glass */}
+                  <span className="absolute top-[43%] left-[4%] flex size-3 -translate-y-1/2 items-center justify-center rounded-full bg-[#b08a3e] shadow-[inset_0_0_0_1.5px_#d9b866] sm:size-3.5">
+                    <span className="h-1.5 w-0.5 rounded-full bg-[#3a2c18]" />
+                  </span>
+                  <span className="absolute top-[53%] left-[3%] flex size-3.5 -translate-y-1/2 items-center justify-center rounded-full bg-[#a8843a] sm:size-3.75">
+                    <span className="size-[70%] rounded-full bg-[radial-gradient(circle_at_35%_35%,#f0d78c,#c9a24e_55%,#8f6d2a)] shadow-[0_1px_2px_rgba(0,0,0,0.35)] transition-[filter,box-shadow] duration-300 group-hover:shadow-[0_0_8px_2px_rgba(232,197,106,0.6)] group-hover:brightness-110" />
+                  </span>
+                </span>
+              </span>
+            </label>
+            <Steps />
+            <Handrail />
+          </div>
+
+          <div className="flex flex-1 items-end gap-10">
+            <div className="relative">
+              <BrickPillar className="h-126 sm:h-155 md:h-174" />
+              <div className="pointer-events-auto absolute top-14 left-full origin-top-left max-sm:scale-75">
+                <BladeSign />
+              </div>
+            </div>
+            <div
+              aria-hidden
+              style={{ marginBottom: -50 }}
+              className="hidden lg:block"
+            >
+              <ChalkSign />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

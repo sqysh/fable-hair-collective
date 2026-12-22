@@ -13,8 +13,8 @@ const monthYear = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
 });
 
-// Synced daily from Google; the sync expires this tag
-async function getReviews() {
+// Synced daily from Google; the sync expires this tag. The home page's letters read it too
+export async function getReviews() {
   "use cache";
   cacheTag(REVIEWS_TAG);
   cacheLife("days");
