@@ -155,7 +155,7 @@ export function FrontDoor() {
         <div
           aria-hidden
           style={{ bottom: SIDEWALK_HEIGHT + 12 }}
-          className="border-trim/40 absolute inset-x-6 top-6 border"
+          className="border-trim/40 shortest:bottom-14! absolute inset-x-6 top-6 border"
         />
         <Sidewalk />
 
@@ -197,7 +197,7 @@ export function FrontDoor() {
             heading, so the whole door fits above the browser's bars */}
         <div
           style={{ bottom: SIDEWALK_HEIGHT }}
-          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! shortest:scale-25! pointer-events-none absolute inset-x-0 isolate flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
+          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! shortest:bottom-11! shortest:translate-x-[25%]! shortest:scale-35! pointer-events-none absolute inset-x-0 isolate flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
           <div className="flex min-w-0 flex-1 items-end justify-end gap-10">
             {/* The neighbor on the left butts up against the shop window, and the hydrant stands
@@ -289,13 +289,9 @@ export function FrontDoor() {
                 <BladeSign />
               </div>
             </div>
-            {/* On large screens, and on narrow short ones like the Duo's outer screen in portrait,
-                where the whole storefront shows and the pillar alone leaves the right side bare */}
-            <div
-              aria-hidden
-              style={{ marginBottom: -50 }}
-              className="tight:block hidden lg:block"
-            >
+            {/* The "walk-ins welcome!" sidewalk sign, at every size; on the narrowest phones it
+                sits just past the edge of the screen */}
+            <div aria-hidden style={{ marginBottom: -50 }}>
               <ChalkSign />
             </div>
           </div>

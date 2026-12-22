@@ -56,7 +56,7 @@ export function Sidewalk() {
   return (
     <svg
       aria-hidden
-      className="absolute inset-x-0 bottom-0 w-full"
+      className="shortest:scale-y-50 absolute inset-x-0 bottom-0 w-full origin-bottom"
       style={{ height: SIDEWALK_HEIGHT + 10 }}
     >
       <defs>

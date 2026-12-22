@@ -4,16 +4,23 @@
    - short: wide but short, like landscape phones and the inner screen in landscape (951 × 527,
      678 × 372): heading on the left, the storefront beside it
    - shorter: very short landscape, under 460px tall: everything smaller
-   - shortest: the outer screen in landscape (678 × 372–410), where even that storefront would
-     poke above the hero: drawn smaller again
-   - low: laptops and landscape tablets 701–899px tall, where the welcome room inside the door
-     has to tighten up to fit the screen-height hero
+   - shortest: the outer screen in landscape (678 × 372–410) and landscape phones: the sidewalk
+     is squashed to half height so the storefront can fill the hero
+   - low: laptops and landscape tablets where the screen-height hero is under 820px tall, so the
+     welcome room inside the door tightens up to fit. Keyed off the hero's own height (see
+     .front-door), so it holds still while the address bar slides
    - tight: narrow and not tall enough for the full phone hero, like the outer screen in portrait
      (466 × 584–621) and most iPhones once Safari's bars show */
 @custom-variant short (@media (min-width: 640px) and (max-height: 700px));
 @custom-variant shorter (@media (min-width: 640px) and (max-height: 460px));
 @custom-variant shortest (@media (min-width: 640px) and (max-height: 420px));
-@custom-variant low (@media (min-width: 640px) and (min-height: 701px) and (max-height: 899px));
+@custom-variant low {
+  @media (min-width: 640px) and (min-height: 701px) {
+    @container (max-height: 819px) {
+      @slot;
+    }
+  }
+}
 @custom-variant tight (@media (max-width: 639px) and (max-height: 700px));
 
 /* Fable palette, taken from the salon itself: moss-olive walls, white trim, black-and-white botanical logo */
@@ -477,56 +484,64 @@ body {
     --door-zoom: 11;
   }
 }
-/* Laptops and landscape tablets between 701 and 979px tall: the 900px hero would push the
-   sidewalk below the fold, so the hero fills the screen under the header instead and the
-   storefront is drawn at --scene-k of full size, in steps as the screen gets shorter, leaving the
-   same room above it as at full size. The doorway's middle sits 88px (the sidewalk) + 299px × k up
-   from the bottom; the walk-in aims there and zooms deeper the smaller the door is drawn */
-@media (min-width: 640px) and (min-height: 701px) and (max-height: 979px) {
+/* Laptops, landscape tablets and the Duo's inner screen: a 900px hero would push the sidewalk
+   below the fold on anything under 980px tall, so the hero is at most the screen under the
+   header. Its height uses svh, which holds still while the browser's address bar slides in and
+   out, and the hero is a size container so everything below keys off that steady height rather
+   than the screen's, so nothing jumps when the bar moves. As the hero gets shorter than 900px the
+   storefront is drawn at --scene-k of full size, in steps, leaving the same room above it. The
+   doorway's middle sits 88px (the sidewalk) + 299px × k up from the bottom; the walk-in aims there
+   and zooms deeper the smaller the door is drawn */
+@media (min-width: 640px) and (min-height: 701px) {
   .front-door {
+    height: min(56.25rem, calc(100svh - 5rem));
+    container-type: size;
+  }
+}
+@container (max-height: 899px) {
+  .front-door .door-facade {
     --scene-k: 0.88;
-    height: calc(100svh - 5rem);
+    --door-zoom: calc(5 / var(--scene-k));
+    transform-origin: 50% calc(100% - 88px - 299px * var(--scene-k));
   }
   .front-door .door-scene {
     scale: var(--scene-k);
   }
-  .front-door .door-facade {
-    transform-origin: 50% calc(100% - 88px - 299px * var(--scene-k));
-  }
 }
-@media (min-width: 640px) and (min-height: 701px) and (max-height: 899px) {
-  .front-door {
+@container (max-height: 819px) {
+  .front-door .door-facade {
     --scene-k: 0.77;
   }
 }
-@media (min-width: 640px) and (min-height: 701px) and (max-height: 819px) {
-  .front-door {
+@container (max-height: 739px) {
+  .front-door .door-facade {
     --scene-k: 0.68;
   }
 }
-@media (min-width: 640px) and (min-height: 701px) and (max-height: 759px) {
-  .front-door {
+@container (max-height: 679px) {
+  .front-door .door-facade {
     --scene-k: 0.6;
   }
 }
-@media (min-width: 640px) and (min-height: 701px) and (max-height: 979px) {
-  .front-door .door-facade {
-    --door-zoom: calc(5 / var(--scene-k));
+@media (min-width: 1024px) {
+  @container (max-height: 899px) {
+    .front-door .door-facade {
+      --door-zoom: calc(7 / var(--scene-k));
+    }
   }
 }
-@media (min-width: 1024px) and (min-height: 701px) and (max-height: 979px) {
-  .front-door .door-facade {
-    --door-zoom: calc(7 / var(--scene-k));
+@media (min-width: 1440px) {
+  @container (max-height: 899px) {
+    .front-door .door-facade {
+      --door-zoom: calc(9 / var(--scene-k));
+    }
   }
 }
-@media (min-width: 1440px) and (min-height: 701px) and (max-height: 979px) {
-  .front-door .door-facade {
-    --door-zoom: calc(9 / var(--scene-k));
-  }
-}
-@media (min-width: 1920px) and (min-height: 701px) and (max-height: 979px) {
-  .front-door .door-facade {
-    --door-zoom: calc(11 / var(--scene-k));
+@media (min-width: 1920px) {
+  @container (max-height: 899px) {
+    .front-door .door-facade {
+      --door-zoom: calc(11 / var(--scene-k));
+    }
   }
 }
 /* Short wide screens draw the storefront at about half size and right of center, with the
@@ -555,12 +570,15 @@ body {
     transform-origin: 65% calc(100% - 177px);
   }
 }
-/* The Duo's outer screen in landscape draws it at a quarter size: the doorway's middle is 162px
-   up, and the walk-in zooms deeper to make up for the smaller door */
+/* The Duo's outer screen in landscape (and landscape phones) squash the sidewalk to half height,
+   44px, so the storefront can be drawn at 35% and fill the hero up to its border. It sits a little
+   further right so the shop window clears the heading: the doorway's middle is 75% across and
+   148px up, and the walk-in slides it back to the middle as it zooms */
 @media (min-width: 640px) and (max-height: 420px) {
   .front-door .door-facade {
-    --door-zoom: 17;
-    transform-origin: 65% calc(100% - 162px);
+    --door-zoom: 13;
+    --door-shift: -25%;
+    transform-origin: 75% calc(100% - 148px);
   }
 }
 /* Narrow screens that can't fit the full phone hero: the hero fills the visible screen under
