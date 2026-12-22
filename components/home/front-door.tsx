@@ -180,7 +180,7 @@ export function FrontDoor() {
           <Hydrant />
         </div>
 
-        <div className="tight:top-5 tight:gap-1.5 short:top-[4%]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center sm:top-6 md:top-[4%] md:left-[6vw] md:items-start md:text-left">
+        <div className="tight:top-8 tight:gap-1.5 short:top-[max(2.25rem,4%)]! short:left-[6vw] short:items-start short:text-left pointer-events-none absolute inset-x-0 top-10 flex flex-col items-center gap-2 px-6 text-center md:top-[max(2.5rem,4%)] md:left-[6vw] md:items-start md:text-left">
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
           </h1>
@@ -204,7 +204,7 @@ export function FrontDoor() {
             Haircuts, color and curls. Walk-ins welcome.
           </p>
         </div>
-        <div className="short:hidden! pointer-events-none absolute top-[4%] right-[6vw] hidden flex-col items-end gap-2 text-right md:flex">
+        <div className="short:hidden! pointer-events-none absolute top-[max(2.5rem,4%)] right-[6vw] hidden flex-col items-end gap-2 text-right md:flex">
           <OpenStatus className="text-on-wall text-sm font-medium" />
           <p className="text-wall-muted max-w-64 text-lg">
             Haircuts, color and curls. Walk-ins welcome.
@@ -218,7 +218,7 @@ export function FrontDoor() {
             heading, so the whole door fits above the browser's bars */}
         <div
           style={{ bottom: SIDEWALK_HEIGHT }}
-          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
+          className="door-scene short:translate-x-[15%] short:scale-55 shorter:scale-30! shortest:scale-25! pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
           <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
             <ShopWindow />
@@ -285,10 +285,12 @@ export function FrontDoor() {
                 <BladeSign />
               </div>
             </div>
+            {/* On large screens, and on narrow short ones like the Duo's outer screen in portrait,
+                where the whole storefront shows and the pillar alone leaves the right side bare */}
             <div
               aria-hidden
               style={{ marginBottom: -50 }}
-              className="hidden lg:block"
+              className="tight:block hidden lg:block"
             >
               <ChalkSign />
             </div>
