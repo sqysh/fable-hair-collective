@@ -13,7 +13,7 @@ export function WaitingRoom() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-68 sm:h-71.25 lg:h-75"
+      className="short:h-33.25! pointer-events-none absolute inset-x-0 bottom-0 h-68 sm:h-71.25 lg:h-75"
     >
       <WoodFloor />
 

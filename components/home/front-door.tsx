@@ -25,7 +25,7 @@ import { OpenStatus } from "@/components/open-status";
 import { site } from "@/lib/site";
 
 // How long the door swing and the walk through the doorway take, so focus moves once you're inside
-const ENTER_MS = 1600;
+const ENTER_MS = 1900;
 
 // The home page opens on the salon's front door. Opening it swings the door into the shop on its right hinge,
 // walks the view through the doorway and lands in the green room, where the salon video plays.
@@ -70,7 +70,7 @@ export function FrontDoor() {
   return (
     <section
       aria-label="Welcome"
-      className="front-door bg-wall text-on-wall relative h-175 overflow-hidden sm:h-225"
+      className="front-door bg-wall text-on-wall short:h-[calc(100svh-4.5rem)]! short:min-h-105 relative h-175 overflow-hidden sm:h-225"
     >
       {/* Rendered as raw HTML so React never resets it while taking over the page,
           which would undo a click made before the scripts finished loading */}
@@ -99,31 +99,33 @@ export function FrontDoor() {
         <div aria-hidden className="bg-wall/55 absolute inset-0" />
         {/* The room itself; the content over it lets taps through to the furniture */}
         <WaitingRoom />
-        <div className="pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
-          <p className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
+        {/* Stacked and centered; on short wide screens the text and buttons stack on the left,
+            centered top to bottom, with the stations standing on the floor to the right */}
+        <div className="short:grid short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[1fr_repeat(5,auto)_minmax(6rem,1fr)] short:justify-items-start short:gap-x-12 short:gap-y-4 short:px-[6vw] short:pb-12! short:text-left pointer-events-none relative flex h-full flex-col items-center justify-end gap-5 px-4 pb-12 text-center *:pointer-events-auto sm:gap-6 lg:pb-16">
+          <p className="text-wall-muted short:row-start-2 text-xs font-semibold tracking-[0.24em] uppercase">
             You&apos;re inside · {site.business.address?.street}
           </p>
           <h2
             ref={insideHeading}
             tabIndex={-1}
-            className="font-editorial text-5xl leading-[0.9] tracking-tight outline-none sm:text-7xl"
+            className="font-editorial short:row-start-3 short:text-6xl! text-5xl leading-[0.9] tracking-tight outline-none sm:text-7xl"
           >
             Welcome <span className="italic">in.</span>
           </h2>
-          <p className="text-wall-muted max-w-md text-lg">
+          <p className="text-wall-muted short:row-start-4 max-w-md text-lg">
             Pick a chair. Haircuts, color and curls, no fuss.
           </p>
-          <ul className="mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
+          <ul className="short:col-start-2 short:row-span-full short:mt-0! short:self-end mt-2 flex justify-center gap-4 sm:mt-4 sm:gap-12">
             {site.stylists.map((stylist, i) => (
               <li key={stylist.name}>
                 <StylistMirror stylist={stylist} shelf={i} />
               </li>
             ))}
           </ul>
-          <BookLink className="bg-on-wall text-wall mt-2 inline-flex min-h-13 items-center px-7 text-xs font-semibold tracking-[0.24em] uppercase hover:opacity-90">
+          <BookLink className="bg-on-wall text-wall short:row-start-5 mt-2 inline-flex min-h-13 items-center px-7 text-xs font-semibold tracking-[0.24em] uppercase hover:opacity-90">
             Book any chair
           </BookLink>
-          <div className="text-wall-muted flex flex-wrap items-center justify-center gap-x-6 text-sm">
+          <div className="text-wall-muted short:row-start-6 short:justify-start flex flex-wrap items-center justify-center gap-x-6 text-sm">
             <button
               type="button"
               onClick={stepOutside}
@@ -173,16 +175,22 @@ export function FrontDoor() {
           <h1 className="text-wall-muted text-xs font-semibold tracking-[0.24em] uppercase">
             {site.name}
           </h1>
-          <p className="font-editorial text-6xl leading-[0.95] md:text-7xl">
+          <p className="font-editorial short:text-6xl! text-6xl leading-[0.95] md:text-7xl">
             Come <span className="italic">in.</span>
           </p>
-          <p aria-hidden className="font-hand mt-1 text-3xl">
+          <p aria-hidden className="font-hand short:text-2xl mt-1 text-3xl">
             tap the door <span className="md:hidden">↓</span>
-            <span className="hidden md:inline">↘</span>
+            {/* U+FE0E keeps iOS from drawing the arrow as an emoji */}
+            <span className="hidden md:inline">{"\u2198\uFE0E"}</span>
           </p>
-          <OpenStatus className="text-on-wall text-sm font-medium md:hidden" />
+          <OpenStatus className="text-on-wall short:inline-flex! text-sm font-medium md:hidden" />
+          {/* On short wide screens the status and tagline join the heading on the left,
+              leaving the right for the storefront */}
+          <p className="text-wall-muted short:block hidden max-w-64 text-lg">
+            Haircuts, color and curls. Walk-ins welcome.
+          </p>
         </div>
-        <div className="pointer-events-none absolute top-[4%] right-[6vw] hidden flex-col items-end gap-2 text-right md:flex">
+        <div className="short:hidden! pointer-events-none absolute top-[4%] right-[6vw] hidden flex-col items-end gap-2 text-right md:flex">
           <OpenStatus className="text-on-wall text-sm font-medium" />
           <p className="text-wall-muted max-w-64 text-lg">
             Haircuts, color and curls. Walk-ins welcome.
@@ -191,10 +199,12 @@ export function FrontDoor() {
 
         {/* Window | door | brick pillar, with the door dead center so the walk-in zooms through it.
             On phones the scene is drawn a fifth smaller (widened first, so it still spans the
-            screen) and cropped like a camera: the edge of the window, the door, the pillar and sign */}
+            screen) and cropped like a camera: the edge of the window, the door, the pillar and sign.
+            On short wide screens it's drawn at about half size and set right of center, beside the
+            heading, so the whole door fits above the browser's bars */}
         <div
           style={{ bottom: SIDEWALK_HEIGHT }}
-          className="pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
+          className="short:translate-x-[15%] short:scale-55 pointer-events-none absolute inset-x-0 flex origin-bottom items-end max-sm:inset-x-[-12.5%] max-sm:scale-80"
         >
           <div className="flex min-w-0 flex-1 items-end justify-end gap-10 max-md:overflow-hidden">
             <div style={{ marginBottom: -40 }} className="hidden lg:block">
