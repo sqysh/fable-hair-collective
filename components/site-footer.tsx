@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { FooterRoom } from "@/components/footer-room";
+import { FooterRoom } from "@/components/footer-room/footer-room";
 import { LinkBody } from "@/components/link-body";
 import { Logo } from "@/components/logo";
 import { MotionToggle } from "@/components/motion-toggle";

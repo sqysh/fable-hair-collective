@@ -1,0 +1,242 @@
+/* The home page's front door (components/home/front-door.tsx). A hidden checkbox holds
+   open/closed, so all of this runs before any JavaScript loads. Opening it swings the door
+   into the shop on its right hinge and walks the view through the doorway, with the room fading
+   in during the zoom so it's there just as the doorway would fill the screen. The zoom aims at the middle of the doorway (it sits lower
+   on phones, where the storefront is drawn smaller) and goes deeper on wider screens, where
+   the doorway is a smaller share of the width.
+   How the hero's sizing works across these rules, the screen-shape variants and lib/fit-street.ts:
+   docs/home-hero.md */
+.front-door .door-facade {
+  --door-zoom: 3.6;
+  transform-origin: 50% 61%;
+  transition: opacity 0.4s ease;
+}
+@media (min-width: 640px) {
+  .front-door .door-facade {
+    --door-zoom: 5;
+    transform-origin: 50% 57%;
+  }
+}
+@media (min-width: 1024px) {
+  .front-door .door-facade {
+    --door-zoom: 7;
+  }
+}
+@media (min-width: 1440px) {
+  .front-door .door-facade {
+    --door-zoom: 9;
+  }
+}
+@media (min-width: 1920px) {
+  .front-door .door-facade {
+    --door-zoom: 11;
+  }
+}
+/* Laptops, landscape tablets and the Duo's inner screen: a 900px hero would push the sidewalk
+   below the fold on anything under 980px tall, so the hero is at most the screen under the
+   header. Its height uses svh, which holds still while the browser's address bar slides in and
+   out, and the hero is a size container so everything below keys off that steady height rather
+   than the screen's, so nothing jumps when the bar moves. As the hero gets shorter than 900px the
+   storefront is drawn at --scene-k of full size, in steps, leaving the same room above it. The
+   doorway's middle sits 88px (the sidewalk) + 337px × k up from the bottom; the walk-in aims there
+   and zooms deeper the smaller the door is drawn */
+@media (min-width: 640px) and (min-height: 701px) {
+  .front-door {
+    height: min(56.25rem, calc(100svh - 5rem));
+    container-type: size;
+  }
+}
+@container (max-height: 899px) {
+  .front-door .door-facade {
+    --scene-k: 0.88;
+    --door-zoom: calc(5 / var(--scene-k));
+    transform-origin: 50% calc(100% - 88px - 337px * var(--scene-k));
+  }
+  .front-door .door-scene {
+    scale: var(--scene-k);
+  }
+}
+@container (max-height: 819px) {
+  .front-door .door-facade {
+    --scene-k: 0.77;
+  }
+}
+@container (max-height: 739px) {
+  .front-door .door-facade {
+    --scene-k: 0.68;
+  }
+}
+@container (max-height: 679px) {
+  .front-door .door-facade {
+    --scene-k: 0.6;
+  }
+}
+@media (min-width: 1024px) {
+  @container (max-height: 899px) {
+    .front-door .door-facade {
+      --door-zoom: calc(7 / var(--scene-k));
+    }
+  }
+}
+@media (min-width: 1440px) {
+  @container (max-height: 899px) {
+    .front-door .door-facade {
+      --door-zoom: calc(9 / var(--scene-k));
+    }
+  }
+}
+@media (min-width: 1920px) {
+  @container (max-height: 899px) {
+    .front-door .door-facade {
+      --door-zoom: calc(11 / var(--scene-k));
+    }
+  }
+}
+/* Short wide screens draw the storefront at about half size and right of center, with the
+   doorway's middle 252px up from the bottom. The walk-in slides it back to the middle as it zooms */
+@media (min-width: 640px) and (max-height: 700px) {
+  .front-door .door-facade {
+    --door-zoom: 9.5;
+    --door-shift: -15%;
+    transform-origin: 65% calc(100% - 252px);
+  }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .front-door .door-facade {
+    --door-zoom: 14;
+  }
+}
+@media (min-width: 1440px) and (max-height: 700px) {
+  .front-door .door-facade {
+    --door-zoom: 18;
+  }
+}
+/* Very short landscape draws it at three-tenths size: the doorway's middle is 177px up */
+@media (min-width: 640px) and (max-height: 460px) {
+  .front-door .door-facade {
+    --door-zoom: 14;
+    transform-origin: 65% calc(100% - 177px);
+  }
+}
+/* The Duo's outer screen in landscape (and landscape phones) squash the sidewalk to half height,
+   44px, so the storefront can be drawn at 35% and fill the hero up to its border. It sits a little
+   further right so the shop window clears the heading: the doorway's middle is 75% across and
+   148px up, and the walk-in slides it back to the middle as it zooms */
+@media (min-width: 640px) and (max-height: 420px) {
+  .front-door .door-facade {
+    --door-zoom: 13;
+    --door-shift: -25%;
+    transform-origin: 75% calc(100% - 148px);
+  }
+}
+/* Narrow screens that can't fit the full phone hero: the hero fills the visible screen under
+   the header, and the storefront is drawn at --scene-k of full size, in steps as the screen gets
+   shorter (widened first so it still spans the screen, like the phone layout). The doorway's
+   middle sits 88px (the sidewalk) + 230px × k up from the bottom; the walk-in aims there, and
+   zooms deeper the smaller the door is drawn. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .front-door {
+    --scene-k: 0.58;
+    height: max(26rem, calc(100svh - 5rem));
+  }
+  .front-door .door-scene {
+    scale: var(--scene-k);
+    left: calc((1 - 1 / var(--scene-k)) * 50%);
+    right: calc((1 - 1 / var(--scene-k)) * 50%);
+  }
+  .front-door .door-facade {
+    --door-zoom: calc(4.2 / var(--scene-k));
+    transform-origin: 50% calc(100% - 88px - 230px * var(--scene-k));
+  }
+}
+@media (max-width: 639px) and (max-height: 640px) {
+  .front-door {
+    --scene-k: 0.45;
+  }
+}
+@media (max-width: 639px) and (max-height: 580px) {
+  .front-door {
+    --scene-k: 0.38;
+  }
+}
+
+/* The hero follows the evening in Portsmouth: --dusk (lib/daylight-script) runs from 0 with the
+   sun 6° up to 1 once it's dark. The sky over the wall deepens to blue with a warm glow low by the
+   street, and the storefront dims a little. At night the dark colors already do most of it */
+.front-door .dusk-sky {
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 36, 68, 0.6),
+    rgba(60, 52, 70, 0.25) 55%,
+    rgba(255, 150, 90, 0.28)
+  );
+  opacity: calc(var(--dusk, 0) * 0.75);
+  transition: opacity 60s linear;
+}
+:root[data-theme="dark"] .front-door .dusk-sky {
+  opacity: calc(var(--dusk, 0) * 0.4);
+}
+.front-door .door-scene {
+  filter: brightness(calc(1 - var(--dusk, 0) * 0.18))
+    saturate(calc(1 - var(--dusk, 0) * 0.12));
+}
+
+.front-door .door-leaf {
+  transform-origin: right center;
+  transition:
+    transform 1s cubic-bezier(0.6, 0, 0.2, 1),
+    filter 1s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.front-door .door-inside {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+}
+.front-door:has(.door-toggle:focus-visible) .door-frame {
+  outline: 3px solid #e0b452;
+  outline-offset: 6px;
+}
+
+.front-door:has(.door-toggle:checked) {
+  .door-leaf {
+    /* Swings away from you into the shop on its right hinge, staying visible as a panel angled along the right */
+    transform: rotateY(-90deg);
+    filter: brightness(0.82);
+  }
+  .door-facade {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(var(--door-shift, 0px)) scale(var(--door-zoom));
+    transition:
+      transform 0.75s cubic-bezier(0.7, 0, 0.3, 1) 0.45s,
+      opacity 0.25s ease 0.65s,
+      visibility 0s linear 0.9s;
+  }
+  .door-inside {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.3s ease 0.6s,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s,
+      visibility 0s linear 0.6s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front-door .door-inside,
+  .front-door:has(.door-toggle:checked)
+    :is(.door-leaf, .door-facade, .door-inside) {
+    transform: none;
+  }
+  .front-door:has(.door-toggle:checked) .door-facade {
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .front-door:has(.door-toggle:checked) .door-inside {
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear;
+  }
+}

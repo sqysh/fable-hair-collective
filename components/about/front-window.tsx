@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { FigTree, Monstera, useBlip } from "@/components/home/storefront";
-import { CoffeeTable, Couch } from "@/components/home/waiting-room";
+import { FigTree, Monstera } from "@/components/plants";
+import { useBlip } from "@/lib/use-blip";
+import { CoffeeTable } from "@/components/waiting-room/coffee-table";
+import { Couch } from "@/components/waiting-room/couch";
 
 // The scene is drawn on a 760 × 420 grid, with the floor line along the bottom edge. The plants
 // and furniture are the home page's own drawings, placed over it by percentages of that grid

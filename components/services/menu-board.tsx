@@ -1,6 +1,6 @@
 "use client";
 
-import { useBlip } from "@/components/home/storefront";
+import { useBlip } from "@/lib/use-blip";
 
 // The sandwich board for the Services page's title band: a chalkboard A-frame with today's menu
 // chalked on, standing on the floor. A tap knocks it and it rocks on its legs.

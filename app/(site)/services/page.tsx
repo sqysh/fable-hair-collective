@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BookLink } from "@/components/book-link";
 import { Epilogue } from "@/components/home/epilogue";
-import { WoodFloor } from "@/components/home/waiting-room";
+import { WoodFloor } from "@/components/wood-floor";
 import { MenuBoard } from "@/components/services/menu-board";
 import { Container } from "@/components/ui/container";
 import { departments, seasonal } from "@/lib/menu";

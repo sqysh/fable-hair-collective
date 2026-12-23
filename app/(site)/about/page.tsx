@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FrontWindow } from "@/components/about/front-window";
 import { Epilogue } from "@/components/home/epilogue";
-import { WoodFloor } from "@/components/home/waiting-room";
+import { WoodFloor } from "@/components/wood-floor";
 import { LinkBody } from "@/components/link-body";
 import { Container } from "@/components/ui/container";
 import { PhotoSlot } from "@/components/ui/photo-slot";

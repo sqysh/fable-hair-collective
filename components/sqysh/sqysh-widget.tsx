@@ -322,7 +322,7 @@ export function SqyshWidget() {
               }}
               className="sqysh-ice border-border bg-surface pointer-events-auto relative isolate flex max-h-[calc(100dvh-8rem)] w-80 max-w-[calc(100vw-1.5rem)] flex-col border shadow-[0_24px_60px_-12px_rgba(18,48,74,0.45),inset_0_1px_0_var(--frost)]"
             >
-              {/* The menu is iced over for the yeti (.sqysh-ice in globals.css): frost gathered in
+              {/* The menu is iced over for the yeti (.sqysh-ice in app/styles/sqysh-ice.css): frost gathered in
                   the corners, and a slow snowfall behind the words */}
               <div
                 aria-hidden="true"

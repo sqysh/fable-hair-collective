@@ -57,13 +57,21 @@ export const site = {
       name: "Kristin Beaton",
       photo: "/stylists/kristin.jpg",
       portrait: "/stylists/kristin-portrait.jpg",
+      instagram: "kristin.fablehair",
     },
     {
       name: "Jenica Hale",
       photo: "/stylists/jenica.jpg",
       portrait: "/stylists/jenica-portrait.jpg",
+      instagram: "jenica.fablehair",
     },
-  ] as { name: string; photo?: string; portrait?: string }[],
+  ] as {
+    name: string;
+    photo?: string;
+    portrait?: string;
+    // Their work account's handle, without the @
+    instagram?: string;
+  }[],
   home: {
     // A short, silent loop of the salon for the room behind the front door (a file in /public)
     salonVideo: undefined as string | undefined,

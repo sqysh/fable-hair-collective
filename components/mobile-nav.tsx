@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PiListBold, PiXBold } from "react-icons/pi";
-import { FigTree } from "@/components/home/storefront";
+import { FigTree } from "@/components/plants";
 import { StylistMirror } from "@/components/home/stylist-mirror";
-import { WoodFloor } from "@/components/home/waiting-room";
+import { WoodFloor } from "@/components/wood-floor";
 import { LinkBody } from "@/components/link-body";
 import { Logo } from "@/components/logo";
 import { OpenStatus } from "@/components/open-status";

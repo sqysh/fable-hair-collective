@@ -2,7 +2,7 @@
 // and border, then picks the largest scale at which Fable's window, door, pillar, sign and
 // chalkboard stay under the border and clear of the text, sliding the shop sideways when that buys
 // more height, and aims the walk-in at wherever the door ends up. The neighbors and hydrant are
-// drawn with the storefront, so they grow with it. The CSS size steps in globals.css are the
+// drawn with the storefront, so they grow with it. The CSS size steps in app/styles/front-door.css are the
 // fallback until this runs, and for anyone without JavaScript.
 //
 // It runs twice: inlined as a script at the end of the hero, so the page is fitted before it first
@@ -10,6 +10,7 @@
 // function's own source, it must stay self-contained: no imports, nothing from outside its body.
 // It also turns the "tap the door" arrow to point at the door. The result goes into a <style> in
 // <head>, so React's markup is never touched.
+// How this fits with the hero's CSS: docs/home-hero.md
 export function fitStreet(hero: HTMLElement): () => void {
   const owner = hero as HTMLElement & { fitStreetDispose?: () => void };
   if (owner.fitStreetDispose) return owner.fitStreetDispose;

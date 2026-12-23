@@ -1,0 +1,40 @@
+/* Sqysh's menu, iced over to go with the yeti: frost by day, deep glacier at night. The panel reads
+   the site's own tokens, so redefining them here colors everything inside it */
+.sqysh-ice {
+  --surface: #eef7fc;
+  --background: #f8fcfe;
+  --foreground: #12304a;
+  --muted: #47667d;
+  --border: #bfdcee;
+  --accent: #1c6aa3;
+  --accent-contrast: #ffffff;
+  --frost: rgba(255, 255, 255, 0.85);
+  --ice: #cfeafa;
+  --ice-deep: #7cc0ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sqysh-ice {
+    --surface: #0e1e2c;
+    --background: #0a1723;
+    --foreground: #e4f3fc;
+    --muted: #93b6cd;
+    --border: #24435a;
+    --accent: #8fd3ff;
+    --accent-contrast: #0a1723;
+    --frost: rgba(190, 228, 250, 0.35);
+    --ice: #1b354b;
+    --ice-deep: #9fd8fb;
+  }
+}
+:root[data-theme="dark"] .sqysh-ice {
+  --surface: #0e1e2c;
+  --background: #0a1723;
+  --foreground: #e4f3fc;
+  --muted: #93b6cd;
+  --border: #24435a;
+  --accent: #8fd3ff;
+  --accent-contrast: #0a1723;
+  --frost: rgba(190, 228, 250, 0.35);
+  --ice: #1b354b;
+  --ice-deep: #9fd8fb;
+}
