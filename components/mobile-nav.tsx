@@ -7,6 +7,7 @@ import { FigTree } from "@/components/home/storefront";
 import { StylistMirror } from "@/components/home/stylist-mirror";
 import { WoodFloor } from "@/components/home/waiting-room";
 import { LinkBody } from "@/components/link-body";
+import { Logo } from "@/components/logo";
 import { OpenStatus } from "@/components/open-status";
 import { Container } from "@/components/ui/container";
 import { site } from "@/lib/site";
@@ -112,14 +113,10 @@ export function MobileNav({ className = "" }: { className?: string }) {
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="mr-auto flex flex-col leading-none"
+            aria-label={`${site.name}, home`}
+            className="mr-auto"
           >
-            <span className="text-2xl font-medium tracking-tight">
-              {site.shortName}
-            </span>
-            <span className="text-wall-muted mt-1 text-[10px] font-medium tracking-[0.22em] uppercase">
-              Hair Collective
-            </span>
+            <Logo className="h-12" />
           </Link>
           <button
             ref={closeButton}

@@ -16,6 +16,11 @@ const fonts = Promise.all([
   font("Caveat-Regular.woff"),
 ]);
 
+// The salon's logo in white, for the shop window and the hanging sign
+const logo = readFile(join(process.cwd(), "public/logo-white.svg")).then(
+  (file) => `data:image/svg+xml;base64,${file.toString("base64")}`,
+);
+
 const svg = (body: string, width: number, height: number) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${body}</svg>`,
@@ -99,7 +104,19 @@ export async function renderOgImage({
   eyebrow?: string;
   note?: string;
 }) {
-  const [regular, medium, bodoni, bodoniItalic, caveat] = await fonts;
+  const [[regular, medium, bodoni, bodoniItalic, caveat], logoUrl] =
+    await Promise.all([fonts, logo]);
+  const logoImage = (width: number, height: number) => (
+    <div
+      tw="flex"
+      style={{
+        width,
+        height,
+        backgroundImage: `url("${logoUrl}")`,
+        backgroundSize: "100% 100%",
+      }}
+    />
+  );
   const address = site.business.address;
   const titleSize = title.length + (accent?.length ?? 0) > 18 ? 64 : 92;
 
@@ -254,6 +271,10 @@ export async function renderOgImage({
               }}
             />
           ))}
+          {/* The logo decal on the glass, in front of the plants */}
+          <div tw="absolute flex" style={{ left: 74, top: 86, opacity: 0.92 }}>
+            {logoImage(110, 96)}
+          </div>
         </div>
         <div tw="flex" style={{ height: 6, background: "#d4d5ce" }} />
         <div
@@ -415,29 +436,7 @@ export async function renderOgImage({
           color: "#f4f3ec",
         }}
       >
-        <span
-          style={{
-            fontFamily: "Bodoni Moda",
-            fontStyle: "italic",
-            fontSize: 30,
-          }}
-        >
-          Fable
-        </span>
-        <div
-          tw="flex"
-          style={{ width: 50, height: 1, background: "#dfe1cf", marginTop: 4 }}
-        />
-        <span
-          style={{
-            fontSize: 7,
-            letterSpacing: 1.6,
-            marginTop: 6,
-            color: "#dfe1cf",
-          }}
-        >
-          HAIR COLLECTIVE
-        </span>
+        {logoImage(90, 79)}
       </div>
 
       {/* Walk-ins welcome sidewalk sign */}

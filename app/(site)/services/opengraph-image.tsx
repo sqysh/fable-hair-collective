@@ -5,5 +5,9 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOgImage({ eyebrow: "Services", title: "Cuts, color, styling & treatments" });
+  return renderOgImage({
+    eyebrow: "Services & prices",
+    title: "The full",
+    accent: "menu.",
+  });
 }

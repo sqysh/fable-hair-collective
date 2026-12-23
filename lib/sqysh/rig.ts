@@ -1,8 +1,9 @@
 import { bodyBox, createBody, PIVOT, pinPos, stepBody } from "./body";
-import { createFace, faceAttrs } from "./face";
+import { createFace, EYES_FREE, faceAttrs, type EyeFit } from "./face";
 import { clamp, closedSmooth, f1, rad, type Pt } from "./math";
 import { applyFrame, placeTentacle, type Frame, type RigEls } from "./render";
 import { spring, stepSpring, Z_MUL } from "./spring";
+import { yetiAttrs } from "./yeti";
 import {
   createTents,
   stepTentacle,
@@ -39,6 +40,7 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
     Tent
   >;
   const face = createFace();
+  let eyeFit = EYES_FREE;
 
   let time = 0;
   let jitter = { x: 0, y: 0, a: 0 };
@@ -99,6 +101,7 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
     const { minX, maxX, minY, maxY } = box;
     const cx = (minX + maxX) / 2,
       cy = (minY + maxY) / 2;
+    const features = faceAttrs(face, box, body.restBox, eyeFit);
     return {
       char: `translate(${PIVOT.x} ${PIVOT.y}) scale(${rig.size.x.toFixed(4)}) translate(${-PIVOT.x} ${-PIVOT.y})`,
       face: `rotate(${(((rig.tilt.x + jitter.a) * 180) / Math.PI).toFixed(2)} ${f1(cx)} ${f1(cy)})`,
@@ -106,7 +109,8 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
       tents: Object.fromEntries(
         tents.map((t) => [t.id, tentacleD(t)]),
       ) as Record<TentId, string>,
-      ...faceAttrs(face, box, body.restBox),
+      ...features,
+      ...yetiAttrs(body, box, features),
       // A soft glow behind him for the grow — cheaper than a CSS filter
       glow: {
         cx: f1(cx),
@@ -315,6 +319,10 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
     },
     // The SVG's CSS size changed. Counter-scale so he looks the same this
     // instant, then spring to the new size — he inflates/deflates into it
+    // His costume's face holds his eyes closer (face.ts EyeFit)
+    setEyeFit(fit: EyeFit) {
+      eyeFit = fit;
+    },
     setPx(next: number) {
       if (pxSet && next !== px) {
         const grow = next > px;

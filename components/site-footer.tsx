@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { FooterRoom } from "@/components/footer-room";
 import { LinkBody } from "@/components/link-body";
+import { Logo } from "@/components/logo";
 import { MotionToggle } from "@/components/motion-toggle";
 import { Container } from "@/components/ui/container";
 import { formatPhone, site } from "@/lib/site";
@@ -24,7 +25,8 @@ export function SiteFooter() {
       <FooterRoom className="h-48 w-full sm:h-60 lg:aspect-16/3 lg:h-auto" />
       <div className="bg-[repeating-linear-gradient(to_bottom,#4a3527_0,#4a3527_17px,#3a291e_17px,#3a291e_18px)] text-[#efe8d6]">
         {(address || telephone || instagram) && (
-          <Container className="flex flex-wrap gap-x-12 gap-y-4 pt-10 text-sm">
+          <Container className="flex flex-wrap items-center gap-x-12 gap-y-4 pt-10 text-sm">
+            <Logo label={site.name} className="h-20 text-[#efe8d6]" />
             {address && (
               <address className="not-italic">
                 {address.street}

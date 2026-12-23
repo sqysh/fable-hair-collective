@@ -12,6 +12,7 @@ export function hairSalonJsonLd() {
     description: site.description,
     url: site.url,
     image: `${site.url}/opengraph-image`,
+    logo: `${site.url}/logo.png`,
     ...(telephone && { telephone }),
     ...(email && { email }),
     ...(address && {

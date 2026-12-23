@@ -13,6 +13,13 @@ export type Frame = FaceAttrs & {
   tents: Record<TentId, string>;
   glow: Attrs;
   skirtY: number;
+  yetiArt: Attrs;
+  yetiLidL: Attrs;
+  yetiLidR: Attrs;
+  yetiScowl: Attrs;
+  yetiMouth: Attrs;
+  yetiSmile: Attrs;
+  yetiFangs: Attrs;
 };
 
 export type RigEls = {
@@ -30,6 +37,13 @@ export type RigEls = {
   glow: SVGEllipseElement;
   skirtOver: SVGPathElement;
   skirtRect: SVGRectElement;
+  yetiArt: SVGImageElement;
+  yetiLidL: SVGPathElement;
+  yetiLidR: SVGPathElement;
+  yetiScowl: SVGPathElement;
+  yetiMouth: SVGGElement;
+  yetiSmile: SVGPathElement;
+  yetiFangs: SVGPathElement;
   liftFilter: string; // url(#…) for a tentacle crossing in front
 };
 
@@ -51,6 +65,13 @@ export const applyFrame = (els: RigEls, fr: Frame, anyFront: boolean) => {
   set(els.browR, fr.browR);
   set(els.mouth, fr.mouth);
   set(els.glow, fr.glow);
+  set(els.yetiArt, fr.yetiArt);
+  set(els.yetiLidL, fr.yetiLidL);
+  set(els.yetiLidR, fr.yetiLidR);
+  set(els.yetiScowl, fr.yetiScowl);
+  set(els.yetiMouth, fr.yetiMouth);
+  set(els.yetiSmile, fr.yetiSmile);
+  set(els.yetiFangs, fr.yetiFangs);
   if (anyFront) {
     els.skirtOver.setAttribute("d", fr.body);
     els.skirtRect.setAttribute("y", f1(fr.skirtY));

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useTransition, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Route } from "next";
@@ -14,6 +14,7 @@ import {
   PiInfoBold,
   PiLightbulbBold,
   PiPaperPlaneTiltBold,
+  PiSnowflakeBold,
   PiXBold,
 } from "react-icons/pi";
 import { SqyshMascot } from "@/components/sqysh/sqysh-mascot";
@@ -65,6 +66,31 @@ const ABOUT_LINKS: { href: Route; label: string }[] = [
 ];
 
 const CHAR_MS = 22;
+
+// Snowflakes drifting down behind the menu: [left %, delay s, fall s, size px, sideways drift px]
+const FLAKES = [
+  [8, 0, 7, 5, 14],
+  [22, 2.6, 9, 3, -10],
+  [37, 1.2, 8, 4, 18],
+  [55, 4.1, 10, 3, -14],
+  [68, 0.7, 7.5, 5, 10],
+  [81, 3.3, 9, 4, -18],
+  [93, 5.2, 8.5, 3, 8],
+];
+
+// Icicles hanging off the bottom edge of the menu toward the yeti: [left %, length px, width px]
+const ICICLES = [
+  [24, 9, 7],
+  [31, 14, 8],
+  [37, 6, 6],
+  [46, 11, 7],
+  [54, 17, 9],
+  [61, 8, 6],
+  [69, 12, 8],
+  [77, 5, 5],
+  [84, 10, 7],
+  [91, 7, 6],
+];
 
 // One id per browser tab, so the stats can tell one visit's clicks apart from another's. Gone
 // when the tab closes
@@ -266,7 +292,7 @@ export function SqyshWidget() {
             transition={{ duration: 0.2 }}
             onClick={close}
             aria-hidden="true"
-            className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm dark:bg-black/50"
+            className="fixed inset-0 z-40 bg-[#bfe2f7]/25 backdrop-blur-sm dark:bg-[#04101a]/55"
           />
         )}
       </AnimatePresence>
@@ -294,13 +320,45 @@ export function SqyshWidget() {
                 transformOrigin: "bottom left",
                 ...(keyboard.inset ? { maxHeight: keyboard.height - 16 } : {}),
               }}
-              className="border-border bg-surface pointer-events-auto relative flex max-h-[calc(100dvh-8rem)] w-80 max-w-[calc(100vw-1.5rem)] flex-col border shadow-2xl"
+              className="sqysh-ice border-border bg-surface pointer-events-auto relative isolate flex max-h-[calc(100dvh-8rem)] w-80 max-w-[calc(100vw-1.5rem)] flex-col border shadow-[0_24px_60px_-12px_rgba(18,48,74,0.45),inset_0_1px_0_var(--frost)]"
             >
+              {/* The menu is iced over for the yeti (.sqysh-ice in globals.css): frost gathered in
+                  the corners, and a slow snowfall behind the words */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[radial-gradient(120%_60%_at_0%_0%,var(--ice),transparent_55%),radial-gradient(90%_50%_at_100%_100%,var(--ice),transparent_60%)] opacity-70"
+              >
+                {FLAKES.map(([left, delay, fall, size, drift]) => (
+                  <PiSnowflakeBold
+                    key={left}
+                    style={
+                      {
+                        left: `${left}%`,
+                        width: size * 2,
+                        height: size * 2,
+                        animationDelay: `${delay}s`,
+                        "--fall": `${fall}s`,
+                        "--drift": `${drift}px`,
+                      } as CSSProperties
+                    }
+                    className="motion-safe:animate-snowfall absolute -top-3 text-(--ice-deep) opacity-0 motion-reduce:hidden"
+                  />
+                ))}
+              </div>
               {/* Speech-bubble tail pointing down at Sqysh */}
               <span
                 aria-hidden="true"
                 className="border-border bg-surface absolute -bottom-1.5 left-8 size-3 rotate-45 border-r border-b"
               />
+              {/* Icicles along the bottom edge, catching the light at the top */}
+              {ICICLES.map(([left, length, width]) => (
+                <span
+                  key={left}
+                  aria-hidden="true"
+                  style={{ left: `${left}%`, width, height: length }}
+                  className="pointer-events-none absolute top-full bg-linear-to-b from-(--ice) to-(--ice-deep) opacity-90 [clip-path:polygon(0_0,100%_0,55%_100%,45%_100%)]"
+                />
+              ))}
 
               <div className="border-border flex items-center justify-between gap-3 border-b px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2">
@@ -317,7 +375,10 @@ export function SqyshWidget() {
                       />
                     </button>
                   )}
-                  <p className={eyebrow}>
+                  <p className={`${eyebrow} flex items-center gap-1.5`}>
+                    {view === "menu" && (
+                      <PiSnowflakeBold className="size-3" aria-hidden="true" />
+                    )}
                     {view === "form"
                       ? FORMS[kind].title
                       : view === "about"

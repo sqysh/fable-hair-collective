@@ -5,5 +5,9 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return renderOgImage({ eyebrow: "About", title: "The story behind the salon" });
+  return renderOgImage({
+    eyebrow: "About",
+    title: "Where every story",
+    accent: "is celebrated.",
+  });
 }

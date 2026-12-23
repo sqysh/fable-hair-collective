@@ -72,8 +72,8 @@ const BEAMS = [274, 404, 534, 664];
 
 // The About page's title band: inside the salon, looking out through the big front window onto
 // Pleasant Street. The front door on the left (terracotta on the inside, with the "Fable" decal on
-// its glass reading backwards), the monstera, the cognac couch with the coffee table in front, and
-// the fig. After dark (with the site's dark colors) it's evening outside, with lit windows across
+// its glass reading backwards, as does the logo on the window), the monstera, the cognac couch
+// with the coffee table in front, and the fig. After dark (with the site's dark colors) it's evening outside, with lit windows across
 // the street. The plants rustle when tapped, the track lights switch, and the mints still jump.
 export function FrontWindow({ className = "" }: { className?: string }) {
   const [lightsOn, setLightsOn] = useState(true);
@@ -341,6 +341,16 @@ export function FrontWindow({ className = "" }: { className?: string }) {
             )}
           </g>
 
+          {/* The logo decal on the glass, read from inside, so backwards */}
+          <image
+            href="/logo-white.svg"
+            x="390"
+            y="142"
+            width="140"
+            height="123"
+            opacity="0.85"
+            transform="translate(920 0) scale(-1 1)"
+          />
           {/* Reflections on the glass, by day */}
           <path
             d="M240 358 L360 30 H420 L300 358 Z M470 358 L590 30 H612 L492 358 Z"

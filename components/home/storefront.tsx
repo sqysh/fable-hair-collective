@@ -11,6 +11,7 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react";
+import { Logo } from "@/components/logo";
 import { hoursSummary } from "@/lib/hours";
 import { lessMotion, useLessMotion } from "@/lib/motion";
 import { useSalonStatus } from "@/lib/salon-clock";
@@ -250,6 +251,9 @@ export function ShopWindow() {
         <div
           className={`pointer-events-none absolute inset-0 bg-[#0b0e0c] transition-opacity duration-700 ${dark ? "opacity-55" : "opacity-0"}`}
         />
+        {/* The salon's logo, as a white decal on the glass: in front of the plants, and still
+            there when the shop is dark */}
+        <Logo className="absolute top-[30%] left-1/2 w-[46%] -translate-x-1/2 text-[#f4f3ec]/90" />
         {/* Reflections of the street on the glass */}
         <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_30%,rgba(255,255,255,0.09)_30%,rgba(255,255,255,0.09)_44%,transparent_44%,transparent_58%,rgba(255,255,255,0.05)_58%,rgba(255,255,255,0.05)_64%,transparent_64%)]" />
         {/* The whole pane takes the tap */}
@@ -739,9 +743,8 @@ function usePendulum(target: RefObject<HTMLDivElement | null>) {
   };
 }
 
-// The hanging blade sign off the brick pillar: an iron scroll bracket and a painted board with
-// "Fable / Hair Collective" in plain lettering, swinging on its chains. Only lettering, no logo:
-// it's an illustration flourish, not a copy of the salon's mark. Drawn face-on, as an illustration would.
+// The hanging blade sign off the brick pillar: an iron scroll bracket and a board with
+// the salon's logo painted on, swinging on its chains. Drawn face-on, as an illustration would.
 export function BladeSign() {
   const swing = useRef<HTMLDivElement>(null);
   const push = usePendulum(swing);
@@ -826,30 +829,8 @@ export function BladeSign() {
             stroke="#f4f3ec"
             strokeWidth="1.5"
           />
-          {/* Painted lettering: "Fable" over a thin rule and "Hair Collective" */}
-          <text
-            x="52"
-            y="66"
-            textAnchor="middle"
-            className="font-editorial"
-            fontSize="28"
-            fontStyle="italic"
-            fill="#f4f3ec"
-          >
-            Fable
-          </text>
-          <rect x="30" y="74" width="44" height="0.8" fill="#dfe1cf" />
-          <text
-            x="52"
-            y="88"
-            textAnchor="middle"
-            fontSize="6"
-            fontWeight="600"
-            letterSpacing="1.6"
-            fill="#dfe1cf"
-          >
-            HAIR COLLECTIVE
-          </text>
+          {/* The salon's logo, painted on the board */}
+          <image href="/logo-white.svg" x="10" y="27" width="84" height="74" />
         </svg>
       </div>
     </div>
